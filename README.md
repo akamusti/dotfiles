@@ -12,8 +12,9 @@ Hyprland Fedora deposunda yok; resmi wiki Fedora icin
 
 ```bash
 sudo dnf copr enable lionheartp/Hyprland
-sudo dnf install hyprland hyprpaper hyprlock hypridle hyprshot xdg-desktop-portal-hyprland \
-  waybar wofi swaync kitty \
+sudo dnf install hyprland hyprpaper hyprlock hypridle hyprshot \
+  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
+  waybar wofi swaync kitty starship \
   grim slurp swappy cliphist wl-clipboard \
   playerctl brightnessctl libnotify \
   network-manager-applet nm-connection-editor blueman bluez \
@@ -34,7 +35,11 @@ Configleri yerlestir:
 
 ```bash
 git clone https://github.com/akamusti/dotfiles ~/dotfiles
-cp -r ~/dotfiles/hypr ~/dotfiles/waybar ~/dotfiles/kitty ~/dotfiles/swaync ~/dotfiles/wofi ~/.config/
+cp -r ~/dotfiles/hypr ~/dotfiles/waybar ~/dotfiles/kitty ~/dotfiles/swaync ~/dotfiles/wofi \
+  ~/dotfiles/starship ~/dotfiles/xdg-desktop-portal ~/dotfiles/Thunar ~/.config/
+sudo install -d /etc/dnf/dnf.conf.d
+sudo cp ~/dotfiles/dnf/40-musti.conf /etc/dnf/dnf.conf.d/
+echo 'eval "$(starship init bash)"' >> ~/.bashrc
 mkdir -p ~/Pictures
 chmod +x ~/.config/hypr/*.sh ~/.config/wofi/powermenu.sh
 ```
@@ -48,6 +53,11 @@ Notlar:
 - Polkit ajani KDE'den gelir. KDE'siz minimal kurulumda
   `hyprland.conf`'taki polkit satirini `hyprpolkitagent`'e cevir.
 - NVIDIA kart icin RPM Fusion'dan `akmod-nvidia` gerekir.
+- `hyprland-portals.conf` sadece Hyprland oturumunda okunur; Plasma
+  oturumunun portal ayari etkilenmez. XDPH kurulu degilse ekran paylasimi
+  calismaz (dosya secici icin `xdg-desktop-portal-gtk` gerekir).
+- DNF drop-in'i `/etc/dnf/dnf.conf.d/` altindadir; ana `/etc/dnf/dnf.conf`
+  ve sonraki dosyalar ondan ustun tutulur.
 
 ## Kaldirma (vazgecersem)
 
@@ -56,20 +66,24 @@ Notlar:
    qt6-qtwayland gibi KDE'nin de kullandiklari durur):
 
 ```bash
-sudo dnf remove hyprland hyprpaper hyprlock hypridle hyprshot xdg-desktop-portal-hyprland \
-  waybar wofi swaync kitty \
+sudo dnf remove hyprland hyprpaper hyprlock hypridle hyprshot \
+  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
+  waybar wofi swaync kitty starship \
   grim slurp swappy cliphist wl-clipboard \
   playerctl brightnessctl \
   network-manager-applet nm-connection-editor blueman \
   pavucontrol thunar wdisplays guvcview
 sudo dnf copr disable lionheartp/Hyprland
+sudo rm -f /etc/dnf/dnf.conf.d/40-musti.conf
 ```
 
 3. Configleri yedekle (veya sil):
 
 ```bash
 mkdir -p ~/.config-bak
-mv ~/.config/hypr ~/.config/waybar ~/.config/kitty ~/.config/swaync ~/.config/wofi ~/.config-bak/
+mv ~/.config/hypr ~/.config/waybar ~/.config/kitty ~/.config/swaync ~/.config/wofi \
+  ~/.config/starship ~/.config/xdg-desktop-portal ~/.config/Thunar ~/.config-bak/
+# .bashrc'den eval "$(starship init bash)" satirini da cikar.
 ```
 
 4. Guc profilini degistirdiysen geri al:
@@ -150,6 +164,20 @@ kisayollari, imlec ayarlari, 16 renkli palet ve `kitty @` uzak kontrolu.
 | CTRL + SHIFT + Right / Left | Sonraki / onceki sekme |
 | CTRL + SHIFT + Up / Down | Yazi boyutunu buyut / kucult |
 | CTRL + SHIFT + Backspace | Yazi boyutunu sifirla |
+
+## Starship, portal ve kucuk config'ler
+
+- `starship/starship.toml`: dwm-titus'taki sade prompt'un Mocha renkleriyle
+  uyarlanmisi. Kabuk icinde `~/.bashrc`'daki `eval "$(starship init bash)"`
+  satiri ile yuklenir.
+- `xdg-desktop-portal/hyprland-portals.conf`: ekran paylasimi/screenshot icin
+  XDPH, dosya secici ve ayarlar icin gtk. Dosya adi `hyprland` oldugu icin
+  sadece Hyprland oturumunda okunur; Plasma ayari bozulmaz.
+- `Thunar/uca.xml`: "Open Terminal Here" eylemi artik `kitty --directory %f`
+  calistirir. Kullanicinin mevcut ozel eylem kimligi (unique-id) korundu.
+- `dnf/40-musti.conf`: DNF5 icin `defaultyes`/`assumeyes` varsayilanlari.
+  dwm-titus'taki `fastestmirror` satiri Fedora 44/DNF5'te gereksiz oldugu
+  icin alinmadi.
 
 ## Notlar
 

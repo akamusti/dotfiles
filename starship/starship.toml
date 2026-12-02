@@ -1,0 +1,19 @@
+# Catppuccin Mocha prompt - dwm-titus starship.toml'den uyarlandi.
+# Renkler terminal paletinden degil, Mocha paletinden sabit verildi.
+add_newline = true
+format = "$directory$git_branch$git_status$character"
+
+[directory]
+style = "bold #89b4fa"
+truncation_length = 3
+
+[git_branch]
+symbol = "git:"
+style = "bold #cba6f7"
+
+[git_status]
+style = "#f9e2af"
+
+[character]
+success_symbol = "[>](bold #a6e3a1)"
+error_symbol = "[>](bold #f38ba8)"
