@@ -130,6 +130,27 @@ Sol tik guc profilini dondurur (power-profiles-daemon veya tuned uyumlu;
 ikisi de yoksa pil bilgisi gosterir), sag tik pil bilgisini gosterir.
 KDE spin tuned kullandigi icin power-profiles-daemon kurma (cakisir).
 
+## Kitty
+
+`kitty/kitty.conf` bolumlere ayrildi; renkler ve sekme cubugu artik
+`kitty/theme.conf`'da (`kitty.conf` bunu en sonda include eder). Paleti
+degistirmek icin `theme.conf`'u duzenle; Mocha renkleri orada.
+
+dwm-titus'tan uyarlananlar: 9000 satir kaydirma gecmisi, `less` ile
+scrollback, gelismis kopyala/yapistir ve kaydirma kisayollari, sekme/pencere
+kisayollari, imlec ayarlari, 16 renkli palet ve `kitty @` uzak kontrolu.
+
+| Tus | Is |
+|---|---|
+| SUPER + C / V | Kopyala / yapistir |
+| CTRL + SHIFT + K / J | Bir satir yukari/asagi kaydir |
+| CTRL + SHIFT + PageUp / PageDown | Bir sayfa kaydir |
+| CTRL + SHIFT + H | Kaydirma gecmisini `less` ile ac |
+| CTRL + SHIFT + T / Q | Yeni sekme / sekmeyi kapat |
+| CTRL + SHIFT + Right / Left | Sonraki / onceki sekme |
+| CTRL + SHIFT + Up / Down | Yazi boyutunu buyut / kucult |
+| CTRL + SHIFT + Backspace | Yazi boyutunu sifirla |
+
 ## Notlar
 
 - `hyprland.conf` (native) ve `hyprland.lua` (HyprMod) senkron tutulur.
