@@ -260,9 +260,10 @@ istediği için hokum'la çakışır). DMS'in
 bildirim sunucusu hokum adı aldığı için "zaten kayıtlı" deyip nazikçe
 geri çekilir, DMS çökmez (canlıda doğrulandı). Hokum'u exec-once'a da
 koyma: çift instance systemd servisini failed'e düşürür (yaşandı).
-DMS 1.6.1'de bildirim sunucusunu kapatacak ayar yok; hokum oturum
-içinde düşerse DMS adı kapabilir, o zaman `systemctl --user restart
-dms.service` yerine DMS'i kapatıp hokum'u başlatmak gerekir. Güç profili hâlâ Fn tuşlarından ve pil bilgisinden
+DMS 2.1.2'dan önce bildirim sunucusunu kapatacak ayar yoktu; güncel sürümde
+de Hokum ile DMS'in bildirim sunucusu arasında bus çakışması olmaması için
+paketli `dms.service` kullanılmaz. Bar `dms-shell.service` transient unit'i
+olarak açılır ve çökünce `Restart=on-failure` ile geri kalkar. Güç profili hâlâ Fn tuşlarından ve pil bilgisinden
 döndürülür; KDE spin tuned kullandığı için power-profiles-daemon kurma.
 
 ## Terminal: foot (ana) ve kitty (ikinci)
