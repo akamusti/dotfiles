@@ -125,5 +125,8 @@
     "hslLightness": 1,
     "valid": true
   },
-  "configVersion": 18
+  "configVersion": 18,
+  "currentThemeName": "custom",
+  "currentThemeCategory": "custom",
+  "customThemeFile": "~/.config/DankMaterialShell/themes/mocha.json"
 }

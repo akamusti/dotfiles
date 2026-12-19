@@ -231,6 +231,12 @@ uygulama penceresi açan tıklama yok.
 | Başlatıcı düğmesi | DMS başlatıcı (SUPER+D hâlâ wofi) |
 | Workspace'ler / odak penceresi | Sol tarafta, tıklanabilir |
 
+Renk teması: `custom` tema, [DankMaterialShell/themes/mocha.json](DankMaterialShell/themes/mocha.json)
+(Catppuccin Mocha'nın Material rollerine eşlenmiş hali: primary `#cba6f7`,
+surface `#1e1e2e`, surfaceVariant `#313244`, secondary `#89b4fa`...).
+DMS bu temadan GTK/Qt/Firefox renklerini de matugen şablonlarıyla üretir.
+Tema dosyası `~/.config/DankMaterialShell/themes/mocha.json` olarak kurulur.
+
 Ayar: [DankMaterialShell/settings.json](DankMaterialShell/settings.json)
 (canlıdaki config'ten alındı, şu değişikliklerle: hava durumu ve
 bildirim düğmesi kaldırıldı — bildirimler hokum'da — güç düğmesi
