@@ -70,6 +70,12 @@ sudo systemctl enable --now bluetooth
   Pil düğmesi tuned ile çalışır.
 - Polkit ajanı KDE'den gelir. KDE'siz minimal kurulumda `hyprland.conf`'taki
   polkit satırını `hyprpolkitagent`'e çevir.
+- **Helium/Chromium çerezleri gelmiyorsa:** cookie ve parola anahtarı
+  KWallet'te tutuluyor; Hyprland'de KDE oturumundaki gibi otomatik
+  açılmaz. `exec-once = kwalletd6` eklendi; ilk erişimde açma istemi
+  çıkar, parolayı bir kez gir. İstemi görmezsen Helium'u kapatıp
+  yeniden aç. (Cüzdan daemon'ı hiç yoksa Helium anahtarı alamaz,
+  siteler oturumsuz görünür — dosya silinmez.)
 - NVIDIA kart için RPM Fusion'dan `akmod-nvidia` gerekir.
 - `hyprland-portals.conf` sadece Hyprland oturumunda okunur; Plasma
   oturumunun portal ayarı etkilenmez. XDPH kurulu değilse ekran paylaşımı

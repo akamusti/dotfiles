@@ -29,7 +29,7 @@ grim slurp cliphist wl-clipboard \
 playerctl brightnessctl libnotify wireplumber \
 network-manager-applet nm-connection-editor blueman bluez \
 pavucontrol htop btop upower rfkill \
-qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts thunar"
+qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts thunar kf6-kwallet"
 OPTIONAL="Burada olmayanlar sorun degil (ilgili tus OSd bildirimi verir): kitty gnome-calculator guvcview thunderbird wdisplays"
 
 if [ "$NOPKG" = 0 ] && command -v dnf >/dev/null 2>&1; then
