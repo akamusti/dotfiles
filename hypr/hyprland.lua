@@ -143,8 +143,7 @@ hl.bind(var_mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("sh ~/.config/hypr/reload
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("hokum service")
-    hl.exec_cmd("dms run")
+    hl.exec_cmd("dms run") -- hokum systemd user servisinden gelir, exec-once'a koyma (cift instance failed yapar)
     hl.exec_cmd("/usr/libexec/polkit-kde-authentication-agent-1")
     hl.exec_cmd("nm-applet --indicator &")
     hl.exec_cmd("wl-paste --watch cliphist store &")

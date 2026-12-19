@@ -234,10 +234,14 @@ uygulama penceresi açan tıklama yok.
 Ayar: [DankMaterialShell/settings.json](DankMaterialShell/settings.json)
 (canlıdaki config'ten alındı, şu değişikliklerle: hava durumu ve
 bildirim düğmesi kaldırıldı — bildirimler hokum'da — güç düğmesi
-eklendi). Başlangıç sırası önemli: `exec-once` önce `hokum service`,
-sonra `dms run`. DMS'in bildirim sunucusu hokum adı aldığı için
-"zaten kayıtlı" deyip nazikçe geri çekilir, DMS çökmez (canlıda
-doğrulandı). Güç profili hâlâ Fn tuşlarından ve pil bilgisinden
+eklendi). Başlangıç sırası önemli: hokum `systemd --user` servisinden
+login'de kalkar, DMS `exec-once = dms run` ile sonra açılır. DMS'in
+bildirim sunucusu hokum adı aldığı için "zaten kayıtlı" deyip nazikçe
+geri çekilir, DMS çökmez (canlıda doğrulandı). Hokum'u exec-once'a da
+koyma: çift instance systemd servisini failed'e düşürür (yaşandı).
+DMS 1.6.1'de bildirim sunucusunu kapatacak ayar yok; hokum oturum
+içinde düşerse DMS adı kapabilir, o zaman `systemctl --user restart
+dms.service` yerine DMS'i kapatıp hokum'u başlatmak gerekir. Güç profili hâlâ Fn tuşlarından ve pil bilgisinden
 döndürülür; KDE spin tuned kullandığı için power-profiles-daemon kurma.
 
 ## Terminal: foot (ana) ve kitty (ikinci)
@@ -291,8 +295,9 @@ artık açık (size 8, 2 pass) ve gaps ana config'le aynı (6/14).
 ## Bildirimler: Hokum (swaync gitti)
 
 Bildirim daemon'u **Hokum**'dur (`systemd --user hokum.service`,
-`exec-once = hokum service` ile başlar; ayrıca ilk bildirimde D-Bus
-activation ile de kalkar). swaync kaldırıldı: iki daemon aynı
+`systemctl --user enable hokum.service` ile login'de başlar; ayrıca
+ilk bildirimde D-Bus activation ile de kalkar). exec-once'a ayrıca
+koyma, çift instance failed üretir. swaync kaldırıldı: iki daemon aynı
 `org.freedesktop.Notifications` adını kullanamadığı için çakışıyordu.
 Kurulu swaync paketini silmek için: `sudo dnf remove SwayNotificationCenter`
 
