@@ -24,7 +24,7 @@ run() { if [ "$DRY" = 1 ]; then echo "[dry-run] $*"; else echo "+ $*"; "$@"; fi;
 # --- Paketler (Fedora) -------------------------------------------------------
 PKGS="hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
 xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-waybar wofi hokum foot starship \
+waybar wofi hokum foot \
 grim slurp cliphist wl-clipboard \
 playerctl brightnessctl libnotify wireplumber \
 network-manager-applet nm-connection-editor blueman bluez \
@@ -36,8 +36,19 @@ if [ "$NOPKG" = 0 ] && command -v dnf >/dev/null 2>&1; then
   if ! command -v Hyprland >/dev/null 2>&1 && [ "$DRY" = 0 ]; then
     run sudo dnf copr enable lionheartp/Hyprland -y
   fi
-  run sudo dnf install -y $PKGS
+  run sudo dnf install -y --skip-unavailable $PKGS
   run sudo systemctl enable --now bluetooth
+  # starship Fedora reposunda yok; resmi binary'yi ~/.local/bin'e kur
+  if ! command -v starship >/dev/null 2>&1; then
+    if [ "$DRY" = 1 ]; then
+      echo "[dry-run] starship binary -> ~/.local/bin/starship"
+    else
+      mkdir -p ~/.local/bin
+      curl -fLo /tmp/starship.tar.gz "https://github.com/starship/starship/releases/latest/download/starship-$(uname -m)-unknown-linux-gnu.tar.gz" \
+        && tar -xzf /tmp/starship.tar.gz -C ~/.local/bin starship && rm -f /tmp/starship.tar.gz \
+        && echo "starship kuruldu: ~/.local/bin/starship"
+    fi
+  fi
   # swaync gitti: hokum ayni D-Bus adini kullanir, ikisi bir arada olamaz
   if rpm -q SwayNotificationCenter >/dev/null 2>&1; then
     run sudo dnf remove -y SwayNotificationCenter

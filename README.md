@@ -19,9 +19,10 @@ cd ~/dotfiles
 `install.sh` şunları yapar:
 
 1. Fedora COPR'dan (`lionheartp/Hyprland`) Hyprland ve paketleri kurar:
-   `hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker foot starship
+   `hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker foot
    waybar wofi hokum grim slurp cliphist wl-clipboard playerctl
    brightnessctl wireplumber pavucontrol htop btop thunar ...`
+   (starship Fedora'da olmadığından resmi binary'si `~/.local/bin`'e kurulur.)
 2. Varsa mevcut `~/.config/<uygulama>` klasörlerini
    `~/.config-backup/<tarih>/` altına **yedekler**, sonra repodaki
    configleri kopyalar (fazladan dosyalarınız, örn. foot'un
@@ -40,7 +41,7 @@ Manuel kurulumu tercih edenler için (install.sh'siz):
 sudo dnf copr enable lionheartp/Hyprland
 sudo dnf install hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  waybar wofi hokum foot starship \
+  waybar wofi hokum foot \
   grim slurp cliphist wl-clipboard \
   playerctl brightnessctl libnotify wireplumber \
   network-manager-applet nm-connection-editor blueman bluez \
@@ -52,6 +53,7 @@ cp -r ~/dotfiles/hypr ~/dotfiles/waybar ~/dotfiles/foot ~/dotfiles/hokum \
 cp ~/dotfiles/foot/xdg-terminals.list ~/.config/
 chmod +x ~/.config/hypr/*.sh ~/.config/wofi/powermenu.sh
 echo 'eval "$(starship init bash)"' >> ~/.bashrc
+# starship Fedora reposunda yok; binary: curl -fLo /tmp/starship.tar.gz https://github.com/starship/starship/releases/latest/download/starship-$(uname -m)-unknown-linux-gnu.tar.gz && tar -xzf /tmp/starship.tar.gz -C ~/.local/bin starship
 sudo install -Dm644 ~/dotfiles/dnf/40-musti.conf /etc/dnf/dnf.conf.d/40-musti.conf
 ```
 
@@ -84,7 +86,7 @@ sudo systemctl enable --now bluetooth
 ```bash
 sudo dnf remove hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  waybar wofi hokum foot starship \
+  waybar wofi hokum foot \
   grim slurp cliphist wl-clipboard \
   playerctl brightnessctl \
   network-manager-applet nm-connection-editor blueman \
