@@ -41,3 +41,11 @@
   padding: 8px; margin: 6px 0; color: #cdd6f4;
 }
 .blank-window { background: transparent; }
+.notification:hover { border-color: #89b4fa; }
+.widget-label > box > button { background: #313244; color: #cdd6f4; border-radius: 8px; padding: 4px 12px; }
+.widget-label > box > button:hover { background: #cba6f7; color: #11111b; }
+.widget-volume slider, .widget-backlight slider { background: #cba6f7; border-radius: 100%; }
+.widget-volume trough, .widget-backlight trough { background: #313244; border-radius: 12px; min-height: 8px; }
+.widget-volume trough highlight, .widget-backlight trough highlight { background: #cba6f7; border-radius: 12px; }
+scrollbar { background: transparent; }
+scrollbar slider { background: #45475a; border-radius: 8px; }

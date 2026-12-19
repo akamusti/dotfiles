@@ -1,74 +1,90 @@
 # Musti'nin Hyprland dotfiles
 
-Fedora + Hyprland + Catppuccin Mocha. KDE yaninda ikinci oturum olarak kurulu.
+Fedora + Hyprland + **foot** (ana terminal) + Catppuccin Mocha. KDE yanında
+ikinci oturum olarak kurulu. Omarchy'nin düzlem mantığı (Super = pencere,
+Super+Shift = uygulamalar, Super+Ctrl = paneller) bu repoya uyarlandı.
 
-Kurulum: asagidaki adimlari izle. Tum path'ler `~` ile yazildi,
-kullanici adindan bagimsiz.
+Tüm yollar `~` ile yazıldı, kullanıcı adından bağımsız.
 
-## Kurulum (Fedora, KDE yani)
-
-Hyprland Fedora deposunda yok; resmi wiki Fedora icin
-`lionheartp/Hyprland` COPR'unu onerir:
-
-```bash
-sudo dnf copr enable lionheartp/Hyprland
-sudo dnf install hyprland hyprpaper hyprlock hypridle hyprshot \
-  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  waybar wofi swaync kitty starship \
-  grim slurp swappy cliphist wl-clipboard \
-  playerctl brightnessctl libnotify \
-  network-manager-applet nm-connection-editor blueman bluez \
-  pavucontrol htop upower \
-  qt6-qtwayland \
-  jetbrains-mono-fonts fontawesome-fonts \
-  thunar
-```
-
-Opsiyonel (eksikse ilgili Fn tusu sadece bildirim gosterir):
-
-```bash
-sudo dnf install gnome-calculator guvcview thunderbird wdisplays
-sudo systemctl enable --now bluetooth
-```
-
-Configleri yerlestir:
+## Kurulum
 
 ```bash
 git clone https://github.com/akamusti/dotfiles ~/dotfiles
-cp -r ~/dotfiles/hypr ~/dotfiles/waybar ~/dotfiles/kitty ~/dotfiles/swaync ~/dotfiles/wofi \
-  ~/dotfiles/starship ~/dotfiles/xdg-desktop-portal ~/dotfiles/Thunar ~/.config/
-sudo install -d /etc/dnf/dnf.conf.d
-sudo cp ~/dotfiles/dnf/40-musti.conf /etc/dnf/dnf.conf.d/
-echo 'eval "$(starship init bash)"' >> ~/.bashrc
-mkdir -p ~/Pictures
-chmod +x ~/.config/hypr/*.sh ~/.config/wofi/powermenu.sh
+cd ~/dotfiles
+./install.sh            # paketler + configler + yedek + starship + dnf drop-in
+./install.sh --dry-run  # sadece ne yapacağını göster
+./install.sh --no-packages  # paketleri atla, sadece configleri yerleştir
 ```
 
-Oturumu kapat, giris ekraninda **Hyprland**'i sec, gir. Her sey
-`exec-once` ile kendiliginden baslar.
+`install.sh` şunları yapar:
 
-Notlar:
-- KDE spin `tuned` kullanir; `power-profiles-daemon` kurma (cakisir).
-  Pil dugmesi tuned ile calisir.
-- Polkit ajani KDE'den gelir. KDE'siz minimal kurulumda
-  `hyprland.conf`'taki polkit satirini `hyprpolkitagent`'e cevir.
-- NVIDIA kart icin RPM Fusion'dan `akmod-nvidia` gerekir.
-- `hyprland-portals.conf` sadece Hyprland oturumunda okunur; Plasma
-  oturumunun portal ayari etkilenmez. XDPH kurulu degilse ekran paylasimi
-  calismaz (dosya secici icin `xdg-desktop-portal-gtk` gerekir).
-- DNF drop-in'i `/etc/dnf/dnf.conf.d/` altindadir; ana `/etc/dnf/dnf.conf`
-  ve sonraki dosyalar ondan ustun tutulur.
+1. Fedora COPR'dan (`lionheartp/Hyprland`) Hyprland ve paketleri kurar:
+   `hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker foot starship
+   waybar wofi swaync grim slurp swappy cliphist wl-clipboard playerctl
+   brightnessctl wireplumber pavucontrol htop btop thunar ...`
+2. Varsa mevcut `~/.config/<uygulama>` klasörlerini
+   `~/.config-backup/<tarih>/` altına **yedekler**, sonra repodaki
+   configleri kopyalar (fazladan dosyalarınız, örn. foot'un
+   `dank-colors.ini`si, silinmez).
+3. Scriptlere `+x` verir, `starship` satırını `~/.bashrc`'ye ekler,
+   `~/.config/xdg-terminals.list` ile varsayılan terminali **foot** yapar,
+   DNF drop-in'ini `/etc/dnf/dnf.conf.d/40-musti.conf` olarak kurar.
 
-## Kaldirma (vazgecersem)
+Oturumu kapat, giriş ekranında **Hyprland**'i seç, gir. Her şey
+`exec-once` ile kendiliğinden başlar. Açılışta her kısayolu görmek için:
+**SUPER + K**.
 
-1. Oturumu kapat, **Plasma (KDE)** ile gir.
-2. Sadece Hyprland katmanini kaldir (font, bluetooth altyapisi,
-   qt6-qtwayland gibi KDE'nin de kullandiklari durur):
+Manuel kurulumu tercih edenler için (install.sh'siz):
 
 ```bash
-sudo dnf remove hyprland hyprpaper hyprlock hypridle hyprshot \
+sudo dnf copr enable lionheartp/Hyprland
+sudo dnf install hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  waybar wofi swaync kitty starship \
+  waybar wofi swaync foot starship \
+  grim slurp swappy cliphist wl-clipboard \
+  playerctl brightnessctl libnotify wireplumber \
+  network-manager-applet nm-connection-editor blueman bluez \
+  pavucontrol htop btop upower rfkill \
+  qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts thunar
+cp -r ~/dotfiles/hypr ~/dotfiles/waybar ~/dotfiles/foot ~/dotfiles/swaync \
+  ~/dotfiles/wofi ~/dotfiles/starship ~/dotfiles/xdg-desktop-portal \
+  ~/dotfiles/Thunar ~/dotfiles/gtk-3.0 ~/dotfiles/gtk-4.0 ~/.config/
+cp ~/dotfiles/foot/xdg-terminals.list ~/.config/
+chmod +x ~/.config/hypr/*.sh ~/.config/wofi/powermenu.sh
+echo 'eval "$(starship init bash)"' >> ~/.bashrc
+sudo install -Dm644 ~/dotfiles/dnf/40-musti.conf /etc/dnf/dnf.conf.d/40-musti.conf
+```
+
+Opsiyonel (eksikse ilgili tuş sadece bildirim gösterir):
+
+```bash
+sudo dnf install kitty gnome-calculator guvcview thunderbird wdisplays
+sudo systemctl enable --now bluetooth
+```
+
+### Önemli notlar
+
+- KDE spin `tuned` kullanır; `power-profiles-daemon` **kurma** (çakışır).
+  Pil düğmesi tuned ile çalışır.
+- Polkit ajanı KDE'den gelir. KDE'siz minimal kurulumda `hyprland.conf`'taki
+  polkit satırını `hyprpolkitagent`'e çevir.
+- NVIDIA kart için RPM Fusion'dan `akmod-nvidia` gerekir.
+- `hyprland-portals.conf` sadece Hyprland oturumunda okunur; Plasma
+  oturumunun portal ayarı etkilenmez. XDPH kurulu değilse ekran paylaşımı
+  çalışmaz (dosya seçici için `xdg-desktop-portal-gtk` gerekir).
+- `hyprland.lua` varsa Hyprland 0.55+ `.conf`'u **okumaz**. İki dosya da
+  repoda senkron tutulur; birini değiştirirken diğerini de değiştir.
+
+## Kaldırma
+
+1. Oturumu kapat, **Plasma (KDE)** ile gir.
+2. Sadece Hyprland katmanını kaldır (font, bluetooth altyapısı,
+   qt6-qtwayland gibi KDE'nin de kullandıklarını bırak):
+
+```bash
+sudo dnf remove hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker \
+  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
+  waybar wofi swaync foot starship \
   grim slurp swappy cliphist wl-clipboard \
   playerctl brightnessctl \
   network-manager-applet nm-connection-editor blueman \
@@ -81,106 +97,204 @@ sudo rm -f /etc/dnf/dnf.conf.d/40-musti.conf
 
 ```bash
 mkdir -p ~/.config-bak
-mv ~/.config/hypr ~/.config/waybar ~/.config/kitty ~/.config/swaync ~/.config/wofi \
-  ~/.config/starship ~/.config/xdg-desktop-portal ~/.config/Thunar ~/.config-bak/
-# .bashrc'den eval "$(starship init bash)" satirini da cikar.
+mv ~/.config/hypr ~/.config/waybar ~/.config/foot ~/.config/kitty ~/.config/swaync \
+  ~/.config/wofi ~/.config/starship ~/.config/xdg-desktop-portal ~/.config/Thunar \
+  ~/.config/gtk-3.0 ~/.config/gtk-4.0 ~/.config-bak/
+# .bashrc'den eval "$(starship init bash)" satırını da çıkar.
+# ~/.config-backup/ altındaki kurulum öncesi yedekler durur.
 ```
 
-4. Guc profilini degistirdiysen geri al:
+4. Güç profilini değiştirdiysen geri al: `tuned-adm profile balanced`
 
-```bash
-tuned-adm profile balanced
-```
+`~/Pictures` altındaki ekran görüntüleri silinmez, durur.
 
-`~/Pictures` altindaki ekran goruntuleri silinmez, durur.
+## Kısayollar
 
-## Tuslar (SUPER = Win)
+SUPER = Win tuşu. Aynı liste oturum içinde **SUPER + K** ile de açılır
+([hypr/keybinds.sh](hypr/keybinds.sh)).
 
-| Tus | Is |
+### Düzlem mantığı
+
+| Düzlem | Ne | Örnek |
+|---|---|---|
+| `SUPER + tuş` | Pencere / sistem | `SUPER + Q` kapat, `SUPER + F` tam ekran |
+| `SUPER + SHIFT + tuş` | Uygulamalar | `SUPER + SHIFT + B` tarayıcı, `+ E` dosyalar |
+| `SUPER + CTRL + tuş` | Paneller | `SUPER + CTRL + A` ses, `+ N` Wi-Fi |
+| `SUPER + CTRL + ALT + tuş` | Hızlı işlemler | `SUPER + CTRL + ALT + C` renk seçici |
+
+### Sistem ve pencereler (SUPER)
+
+| Tuş | İş |
 |---|---|
-| SUPER + Return / T, ALT + Return | Terminal (kitty) |
-| SUPER + D / Space, ALT + Space | Uygulama baslatici (wofi) |
+| SUPER + Return / T, ALT + Return | Terminal (**foot**) |
+| SUPER + CTRL + Return | İkinci terminal (kitty, kuruluysa) |
+| SUPER + D / Space, ALT + Space | Uygulama başlatıcı (wofi) |
+| SUPER + K | Kısayol sayfası (bu liste) |
 | SUPER + Q, ALT + Q | Pencereyi kapat |
+| SUPER + X | Güç menüsü (wofi: kilit/çıkış/uyku/hibernate/yeniden başlat/kapat) |
+| SUPER + SHIFT + M | Oturumu kapat (Hyprland'den çıkış) |
+| SUPER + L | Ekran kilidi (hyprlock) |
+| SUPER + N | Bildirim merkezi (swaync) |
+| SUPER + SHIFT + R | Hyprland + waybar/swaync/hyprpaper'ı yenile |
+| SUPER + SHIFT + V | Pano geçmişi (cliphist + wofi) |
 | SUPER + F | Tam ekran |
-| SUPER + V | Yuzer/gezer pencere |
-| SUPER + yon tuslari | Odak degistir |
-| SUPER + 1..5 | Workspace 1..5 |
-| SUPER + SHIFT + 1..5 | Pencereyi workspace'e tasi |
-| SUPER + L | Ekran kilidi |
-| SUPER + X | Guc menusu |
-| SUPER + SHIFT + V | Pano gecmisi (cliphist + wofi) |
-| SUPER + SHIFT + M | Oturumu kapat |
+| SUPER + SHIFT + F | Maksimize (tile düzeninde büyüt) |
+| SUPER + V | Yüzer/gezer pencere |
+| SUPER + P | Pseudotile |
+| SUPER + J | Split yönünü değiştir |
+| SUPER + S | Scratchpad'i aç/kapat (özel alan) |
+| SUPER + SHIFT + S | Pencereyi scratchpad'e al |
+| SUPER + ← ↑ → ↓ | Odak değiştir |
+| SUPER + SHIFT + ← ↑ → ↓ | Pencereyi taşı |
+| SUPER + CTRL + ← ↑ → ↓ | Pencereyi 10px büyüt/küçült |
+| SUPER + fare tekerleği | Workspace değiştir |
+| SUPER + sol sürükle / sağ sürükle | Pencereyi taşı / boyutlandır |
+| SUPER + 1..9, 0 | Workspace 1..10 |
+| SUPER + SHIFT + 1..9, 0 | Pencereyi workspace'e taşı |
 
-### Ekran goruntusu
+### Uygulamalar (SUPER + SHIFT)
 
-| Tus | Is |
+| Tuş | İş |
 |---|---|
-| Print | Bolge sec, swappy ile duzenle |
-| SHIFT + Print | Bolgeyi panoya kopyala |
+| SUPER + SHIFT + Return / B | Tarayıcı (varsayılan tarayıcı) |
+| SUPER + SHIFT + E | Dosya yöneticisi |
+| SUPER + SHIFT + C | Hesap makinesi |
+| SUPER + SHIFT + Escape | Sistem izleme (foot içinde btop, yoksa htop) |
+
+Fallback zincirleri [hypr/launch.sh](hypr/launch.sh) içinde tek yerden
+yönetilir: uygulama yoksa OSD bildirimi verir.
+
+### Paneller (SUPER + CTRL)
+
+| Tuş | İş |
+|---|---|
+| SUPER + CTRL + A | Ses denetimi (pavucontrol) |
+| SUPER + CTRL + N | Wi-Fi bağlantı düzenleyici |
+| SUPER + CTRL + B | Bluetooth yöneticisi (blueman) |
+| SUPER + CTRL + ALT + C | Renk seçici (hyprpicker, panoya kopyalar) |
+
+### Ekran görüntüsü
+
+| Tuş | İş |
+|---|---|
+| Print | Bölge seç, swappy ile düzenle |
+| SHIFT + Print | Bölgeyi panoya kopyala |
 | SUPER + Print | Pencereyi panoya kopyala |
-| SUPER + SHIFT + Print | Tam ekrani `~/Pictures` altina kaydet |
+| SUPER + SHIFT + Print | Tam ekranı `~/Pictures` altına kaydet |
 
-### Laptop Fn tuslari (F1..F12)
+### Laptop Fn tuşları (F1..F12)
 
-Fn, isletim sistemine modifier olarak gorunmez; cekirdek onu `XF86*`
-tusuna cevirir. Bu yuzden bind'ler `XF86*` uzerinden `hypr/fn-osd.sh`
-yardimiyla OSD bildirimli calisir: ses, mikrofon, ekran/klavye parlakligi,
-medya, Wi-Fi/ucak modu/bluetooth, touchpad, ekran cikisi, hesap makinesi,
-kilit/uyku/hibernate, pil.
+Fn, işletim sistemine modifier olarak görünmez; çekirdek onu `XF86*`
+tuşuna çevirir. Bu yüzden bind'ler `XF86*` üzerinden
+[hypr/fn-osd.sh](hypr/fn-osd.sh) yardımıyla OSD bildirimli çalışır: ses,
+mikrofon, ekran/klavye parlaklığı, medya, Wi-Fi/uçak modu/bluetooth,
+touchpad, ekran çıkışı, hesap makinesi, kilit/uyku/hibernate, pil.
+Ses ve parlaklığın Lua tarafı `vol-osd.sh` / `bri-osd.sh` kullanır.
 
-### Bas-konus (Discord PTT cozumu)
+### Bas-konuş (Discord PTT çözümü)
 
-Wayland'da Discord, odak disindayken global tusu goremez. Cozum sistem
-seviyesinde: **sol ALT basiliyken mikrofon acik, birakinca kapali**
-(`bind` + `bindr`, `fn-osd.sh ptt-on/ptt-off`). Acilista mic kapali baslar.
+Wayland'da Discord, odak dışındayken global tuşu göremez. Çözüm sistem
+seviyesinde: **sol ALT basılıyken mikrofon açık, bırakınca kapalı**
+(`bind` + `bindr`, `fn-osd.sh ptt-on/ptt-off`). Açılışta mic kapalı başlar.
 
-- Discord'da **Girdi Modu = "Ses Etkinligi"** yap, Discord ici PTT atamasini kaldir.
-- Tusu degistirmek icin `hyprland.conf`'taki PTT blogunda `ALT_L` yazan iki satiri degistir.
-- Sag ALT (AltGr) TR klavyede karakter yazdigi icin atanmadi.
+- Discord'da **Girdi Modu = "Ses Etkinliği"** yap, Discord içi PTT atamasını kaldır.
+- Tuşu değiştirmek için `hyprland.conf`'taki PTT bloğunda `code:64` yazan
+  iki satırı değiştir (64 = sol ALT).
+- Sağ ALT (AltGr) TR klavyede karakter yazdığı için atanmadı.
 
-### Waybar pil
+### Waybar tıklamaları
 
-Sol tik guc profilini dondurur (power-profiles-daemon veya tuned uyumlu;
-ikisi de yoksa pil bilgisi gosterir), sag tik pil bilgisini gosterir.
-KDE spin tuned kullandigi icin power-profiles-daemon kurma (cakisir).
+| Öğe | Sol tık | Sağ tık / kaydır |
+|---|---|---|
+| Saat | Bildirim merkezi | — (takvim tooltip'te) |
+| CPU / Bellek | Sistem izleme (foot + htop) | — |
+| Dil (TR/EN) | — | — |
+| Pil | Güç profilini döndür | Pil bilgisi |
+| Bluetooth | Bluetooth yöneticisi | — |
+| Ses | Ses denetimi | Sağ: sessize al, kaydır: ses |
+| Ağ | Bağlantı düzenleyici | — |
+| Güç düğmesi | Güç menüsü | — |
 
-## Kitty
+Pil: sol tık güç profilini döndürür (power-profiles-daemon veya tuned
+uyumlu; ikisi de yoksa pil bilgisini gösterir), sağ tık pil bilgisini
+gösterir. KDE spin tuned kullandığı için power-profiles-daemon kurma.
 
-`kitty/kitty.conf` bolumlere ayrildi; renkler ve sekme cubugu artik
-`kitty/theme.conf`'da (`kitty.conf` bunu en sonda include eder). Paleti
-degistirmek icin `theme.conf`'u duzenle; Mocha renkleri orada.
+## Terminal: foot (ana) ve kitty (ikinci)
 
-dwm-titus'tan uyarlananlar: 9000 satir kaydirma gecmisi, `less` ile
-scrollback, gelismis kopyala/yapistir ve kaydirma kisayollari, sekme/pencere
-kisayollari, imlec ayarlari, 16 renkli palet ve `kitty @` uzak kontrolu.
+Ana terminal **foot**'tur (`foot/foot.ini`): SUPER+Return, Thunar'ın
+"Open Terminal Here" eylemi ve `xdg-terminals.list` üzerinden tüm
+uygulamalar foot kullanır. Eski canlı foot ayarınızdaki
+JetBrains Mono 11pt, alfa 0.92 ve padding korunmuştur.
 
-| Tus | Is |
+| Tuş (foot) | İş |
 |---|---|
-| SUPER + C / V | Kopyala / yapistir |
-| CTRL + SHIFT + K / J | Bir satir yukari/asagi kaydir |
-| CTRL + SHIFT + PageUp / PageDown | Bir sayfa kaydir |
-| CTRL + SHIFT + H | Kaydirma gecmisini `less` ile ac |
-| CTRL + SHIFT + T / Q | Yeni sekme / sekmeyi kapat |
-| CTRL + SHIFT + Right / Left | Sonraki / onceki sekme |
-| CTRL + SHIFT + Up / Down | Yazi boyutunu buyut / kucult |
-| CTRL + SHIFT + Backspace | Yazi boyutunu sifirla |
+| CTRL + SHIFT + C / V | Kopyala / yapıştır |
+| SHIFT + Insert, orta tık | Birincil yapıştır |
+| CTRL + SHIFT + K / J | Bir satır yukarı/aşağı kaydır |
+| SHIFT + PageUp / PageDown | Bir sayfa kaydır |
+| CTRL + SHIFT + Home / End | Kaydırma geçmişinin başına/sonuna |
+| CTRL + SHIFT + R | Arama başlat |
+| CTRL + SHIFT + O | URL'leri göster |
+| CTRL + SHIFT + N | Yeni terminal |
+| CTRL + SHIFT + Q | Terminali kapat |
+| CTRL + SHIFT + (+ / − / 0) | Yazı boyutunu büyüt / küçült / sıfırla |
+| CTRL + tekerlek | Yazı boyutunu değiştir |
 
-## Starship, portal ve kucuk config'ler
+kitty ikinci terminal olarak tutulur (SUPER+CTRL+Return); kısayolları
+eski tablodaki gibi (`kitty/kitty.conf`): SUPER+C/V kopyala/yapıştır,
+CTRL+SHIFT+K/J kaydır, CTRL+SHIFT+T/Q sekme, CTRL+SHIFT+↑/↓ yazı boyutu.
+Renkler `kitty/theme.conf`'dadır (Mocha). `kitty/dank-*.conf` ve
+`dark-theme.auto.conf` kullanılmayan alternatif temalardır, include
+edilmezler.
 
-- `starship/starship.toml`: dwm-titus'taki sade prompt'un Mocha renkleriyle
-  uyarlanmisi. Kabuk icinde `~/.bashrc`'daki `eval "$(starship init bash)"`
-  satiri ile yuklenir.
-- `xdg-desktop-portal/hyprland-portals.conf`: ekran paylasimi/screenshot icin
-  XDPH, dosya secici ve ayarlar icin gtk. Dosya adi `hyprland` oldugu icin
-  sadece Hyprland oturumunda okunur; Plasma ayari bozulmaz.
-- `Thunar/uca.xml`: "Open Terminal Here" eylemi artik `kitty --directory %f`
-  calistirir. Kullanicinin mevcut ozel eylem kimligi (unique-id) korundu.
-- `dnf/40-musti.conf`: DNF5 icin `defaultyes`/`assumeyes` varsayilanlari.
-  dwm-titus'taki `fastestmirror` satiri Fedora 44/DNF5'te gereksiz oldugu
-  icin alinmadi.
+## Tema
+
+Her şey **Catppuccin Mocha**, tek palet: `foot.ini`, `kitty/theme.conf`,
+waybar, wofi, swaync, hyprlock, hypridle (renk yok), starship,
+hyprland sınırları (aktif: mor→mavi degrade, pasif: `#313244`).
+
+| Rol | Hex |
+|---|---|
+| Arka plan | `#1e1e2e` |
+| Ön plan | `#cdd6f4` |
+| Mor (aksan) | `#cba6f7` |
+| Mavi | `#89b4fa` |
+| Yeşil | `#a6e3a1` |
+| Sarı | `#f9e2af` |
+| Kırmızı | `#f38ba8` |
+| Yüzey (kartlar) | `#313244` |
+
+Blur HyprMod'un ürettiği `hyprland-gui.conf`'ta bir ara kapalıydı;
+artık açık (size 8, 2 pass) ve gaps ana config'le aynı (6/14).
+
+## Repo yapısı
+
+```
+hypr/            Hyprland: conf + lua (senkron), hypridle, hyprlock,
+                 hyprpaper, OSD scriptleri, launch/keybinds/reload scriptleri
+foot/            Ana terminal config'i + xdg-terminals.list
+kitty/           İkinci terminal config'i (ayrı kurmak istersen)
+waybar/ wofi/ swaync/ starship/   Bar, başlatıcı/güç menüsü, bildirimler, prompt
+Thunar/          "Open Terminal Here" (foot açar)
+gtk-3.0/ gtk-4.0/  GTK/Hyprland uyumu (Adwaita-dark, JetBrains Mono)
+xdg-desktop-portal/  Ekran paylaşımı için portal tercihi
+dnf/             DNF5 drop-in'i (/etc/dnf/dnf.conf.d/)
+install.sh       Tek komutla kurulum (yedekli, --dry-run destekli)
+```
 
 ## Notlar
 
-- `hyprland.conf` (native) ve `hyprland.lua` (HyprMod) senkron tutulur.
-- `fn-osd.sh` cagrilari `sh` ile yapilir, +x biti gerekmez.
-- Duvar kagidi repo icindedir: `hypr/wallpaper.png` (2560x1440, Mocha).
+- `hyprland.conf` (native) ve `hyprland.lua` senkron tutulur; Lua varsa
+  o okunur. `hyprland-gui.conf/.lua` HyprMod çıktısıdır, elle düzeltildi.
+- Scriptler `sh` ile çağrılır; ayrıca `install.sh` hepsine `+x` verir.
+- Scriptler: `fn-osd.sh` (Fn tuşları), `vol-osd.sh`/`bri-osd.sh` (ses/
+  parlaklık OSD, Lua tarafı), `launch.sh` (uygulama/panel kısayolları),
+  `keybinds.sh` (SUPER+K sayfası), `reload.sh` (SUPER+SHIFT+R).
+- Pencere kuralları: pavucontrol/blueman/nm-connection-editor/hesap
+  makineleri vb. yüzer+ortalı açılır; PiP yüzer+pinli; uygulamaların
+  maximize isteği bastırılır (tile düzeni bozulmasın).
+- Duvar kağıdı repo içindedir: `hypr/wallpaper.png` (2560x1440, Mocha).
+  hyprlock artık aynı duvar kağıdını bulanık arka plan olarak kullanır.
+- Idle: 5 dk kilit → 5,5 dk ekran kapat → 15 dk suspend; uyanışta DPMS açılır.
+- Starship: dizin, git dalı/durumu, uzun komut süresi, arka plan
+  işleri ve karakter; kullanıcı adı yalnızca root/SSH'da görünür.

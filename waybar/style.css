@@ -12,3 +12,15 @@ window#waybar { background: rgba(30,30,46,0.92); color: #cdd6f4; border-bottom: 
 @keyframes blink { 50% { opacity: 0.5; } }
 
 #custom-power { color: #f38ba8; font-weight: bold; }
+#custom-power:hover { background: #f38ba8; color: #11111b; }
+
+#workspaces button.urgent, #ext-workspaces button.urgent { background: #f38ba8; color: #11111b; }
+#window { color: #bac2de; padding: 2px 8px; }
+tooltip { background: #1e1e2e; border: 1px solid #45475a; border-radius: 10px; color: #cdd6f4; }
+tooltip label { padding: 4px 6px; }
+
+#pulseaudio.muted { background: #f38ba8; color: #11111b; }
+#network.disconnected { background: #f38ba8; color: #11111b; }
+#bluetooth.connected { background: #a6e3a1; color: #11111b; }
+#bluetooth.disabled, #bluetooth.off { color: #6c7086; }
+#cpu:hover, #memory:hover, #clock:hover, #battery:hover, #pulseaudio:hover, #network:hover, #bluetooth:hover { background: #45475a; }

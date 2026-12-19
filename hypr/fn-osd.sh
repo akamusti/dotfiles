@@ -107,7 +107,7 @@ case "$1" in
     elif command -v nautilus >/dev/null; then nautilus --new-window &
     elif command -v thunar >/dev/null; then thunar &
     else note 9997 "Dosya yöneticisi yok"; fi ;;
-  browser) xdg-open https://www.google.com >/dev/null 2>&1 & ;;
+  browser) sh "$(dirname "$0")/launch.sh" browser ;;
   mail) if command -v thunderbird >/dev/null; then thunderbird & else xdg-open "mailto:" >/dev/null 2>&1 & fi ;;
   search) pkill wofi 2>/dev/null || wofi --show drun & ;;
 

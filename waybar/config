@@ -23,7 +23,12 @@
   ],
   "clock": {
     "format": " {:%d %b %H:%M}",
-    "tooltip-format": "{:%A %d %B %Y}",
+    "tooltip-format": "{:%A %d %B %Y} <span>|</span> {calendar}",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 1,
+      "on-scroll": "calendar-scroll"
+    },
     "on-click": "swaync-client -t -sw"
   },
   "hyprland/language": {
@@ -33,11 +38,11 @@
   },
   "cpu": {
     "format": "\uf2db {usage}%",
-    "on-click": "kitty -e htop"
+    "on-click": "foot -e htop"
   },
   "memory": {
     "format": "\uf0c9 {percentage}%",
-    "on-click": "kitty -e htop"
+    "on-click": "foot -e htop"
   },
   "bluetooth": {
     "format": "\uf294 {status}",
@@ -63,7 +68,7 @@
   },
   "network": {
     "format-wifi": "\uf1eb {essid}",
-    "format-ethernet": "\uf6ff {ifname}",
+    "format-ethernet": "\uf796 {ifname}",
     "format-disconnected": "\ufaa9 yok",
     "on-click": "nm-connection-editor"
   },

@@ -1,4 +1,11 @@
-window { background-color: #1e1e2e; color: #cdd6f4; border: 2px solid #cba6f7; border-radius: 14px; }
-#input { background: #313244; color: #cdd6f4; border: none; border-radius: 8px; margin: 8px; }
-#entry { padding: 6px 10px; }
-#entry:selected { background: #cba6f7; color: #11111b; border-radius: 8px; }
+window { background-color: rgba(30,30,46,0.97); color: #cdd6f4; border: 2px solid #cba6f7; border-radius: 14px; font-family: "JetBrains Mono", FontAwesome, sans-serif; font-size: 13px; }
+#outer-box { padding: 4px; }
+#input { background: #313244; color: #cdd6f4; border: none; border-radius: 8px; margin: 8px; padding: 8px 10px; }
+#input:focus { outline: none; box-shadow: none; }
+#inner-box { margin: 4px 8px 8px 8px; }
+#entry { padding: 6px 10px; border-radius: 8px; }
+#entry:selected { background: #cba6f7; color: #11111b; }
+#img { margin-right: 8px; }
+#text { color: inherit; }
+#entry:selected #text { color: #11111b; font-weight: bold; }
+#scroll { margin-bottom: 6px; }

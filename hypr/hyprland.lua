@@ -13,6 +13,10 @@ hl.config({
         kb_layout = "tr,us",
         kb_options = "grp:alt_shift_toggle",
         follow_mouse = 1,
+        touchpad = {
+            natural_scroll = true,
+            disable_while_typing = true,
+        },
     },
     general = {
         gaps_in = 6,
@@ -31,6 +35,8 @@ hl.config({
         rounding = 12,
         active_opacity = 1.0,
         inactive_opacity = 0.93,
+        blur = { enabled = true, size = 8, passes = 2 },
+        shadow = { enabled = true, range = 4, render_power = 3 },
     },
     misc = {
     mouse_move_enables_dpms = true,
@@ -82,29 +88,58 @@ hl.animation({
     speed = 8,
     bezier = "default",
 })
-hl.bind(var_mainMod .. " + Return", hl.dsp.exec_cmd("kitty"))
-hl.bind(var_mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
-hl.bind("ALT + Return", hl.dsp.exec_cmd("kitty"))
+-- Duzlemler: SUPER=pencere/sistem, SUPER+SHIFT=uygulamalar,
+-- SUPER+CTRL=paneller, SUPER+CTRL+ALT=hizli islemler (conf ile senkron).
+-- Ana terminal foot; kitty ikinci terminal (SUPER+CTRL+Return).
+hl.bind(var_mainMod .. " + Return", hl.dsp.exec_cmd("foot"))
+hl.bind(var_mainMod .. " + T", hl.dsp.exec_cmd("foot"))
+hl.bind("ALT + Return", hl.dsp.exec_cmd("foot"))
+hl.bind(var_mainMod .. " + CTRL + Return", hl.dsp.exec_cmd("kitty"))
 hl.bind(var_mainMod .. " + D", hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))
 hl.bind(var_mainMod .. " + Space", hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))
+hl.bind(var_mainMod .. " + K", hl.dsp.exec_cmd("sh ~/.config/hypr/keybinds.sh"), { description = "Kısayollar" })
 hl.bind(var_mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(var_mainMod .. " + SHIFT + M", hl.dsp.exit())
 hl.bind(var_mainMod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(var_mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("hyprctl dispatch fullscreen 1"))
 hl.bind(var_mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(var_mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind(var_mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(var_mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(var_mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(var_mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
 hl.bind(var_mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
-hl.bind(var_mainMod .. " + 1", hl.dsp.focus({ workspace = 1 }))
-hl.bind(var_mainMod .. " + 2", hl.dsp.focus({ workspace = 2 }))
-hl.bind(var_mainMod .. " + 3", hl.dsp.focus({ workspace = 3 }))
-hl.bind(var_mainMod .. " + 4", hl.dsp.focus({ workspace = 4 }))
-hl.bind(var_mainMod .. " + 5", hl.dsp.focus({ workspace = 5 }))
-hl.bind(var_mainMod .. " + SHIFT + 1", hl.dsp.window.move({ workspace = 1 }))
-hl.bind(var_mainMod .. " + SHIFT + 2", hl.dsp.window.move({ workspace = 2 }))
-hl.bind(var_mainMod .. " + SHIFT + 3", hl.dsp.window.move({ workspace = 3 }))
-hl.bind(var_mainMod .. " + SHIFT + 4", hl.dsp.window.move({ workspace = 4 }))
-hl.bind(var_mainMod .. " + SHIFT + 5", hl.dsp.window.move({ workspace = 5 }))
+hl.bind(var_mainMod .. " + SHIFT + left", hl.dsp.exec_cmd("hyprctl dispatch movewindow l"))
+hl.bind(var_mainMod .. " + SHIFT + right", hl.dsp.exec_cmd("hyprctl dispatch movewindow r"))
+hl.bind(var_mainMod .. " + SHIFT + up", hl.dsp.exec_cmd("hyprctl dispatch movewindow u"))
+hl.bind(var_mainMod .. " + SHIFT + down", hl.dsp.exec_cmd("hyprctl dispatch movewindow d"))
+hl.bind(var_mainMod .. " + CTRL + left", hl.dsp.exec_cmd("hyprctl dispatch resizeactive -10 0"))
+hl.bind(var_mainMod .. " + CTRL + right", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 10 0"))
+hl.bind(var_mainMod .. " + CTRL + up", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 -10"))
+hl.bind(var_mainMod .. " + CTRL + down", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 10"))
+for i = 1, 10 do
+    local key = i % 10 -- 10 no'lu workspace "0" tusu
+    hl.bind(var_mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(var_mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
+hl.bind(var_mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(var_mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(var_mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(var_mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(var_mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(var_mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+local launch = "sh ~/.config/hypr/launch.sh "
+hl.bind(var_mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(launch .. "browser"))
+hl.bind(var_mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(launch .. "browser"))
+hl.bind(var_mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(launch .. "files"))
+hl.bind(var_mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(launch .. "calc"))
+hl.bind(var_mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd(launch .. "monitor"))
+hl.bind(var_mainMod .. " + CTRL + A", hl.dsp.exec_cmd(launch .. "audio"))
+hl.bind(var_mainMod .. " + CTRL + N", hl.dsp.exec_cmd(launch .. "wifi"))
+hl.bind(var_mainMod .. " + CTRL + B", hl.dsp.exec_cmd(launch .. "bluetooth"))
+hl.bind(var_mainMod .. " + CTRL + ALT + C", hl.dsp.exec_cmd(launch .. "picker"))
+hl.bind(var_mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+hl.bind(var_mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("sh ~/.config/hypr/reload.sh"))
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
@@ -213,3 +248,33 @@ hl.bind("ALT + Q", hl.dsp.window.close())
 hl.bind("ALT + Space", hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))
 hl.bind(var_mainMod .. " + " .. "X", hl.dsp.exec_cmd("pkill wofi || ~/.config/wofi/powermenu.sh"))
 hl.bind(var_mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu --prompt \"Pano\" | cliphist decode | wl-copy"))
+
+-- Pencere kurallari (hyprland.conf ile senkron)
+hl.window_rule({
+    name = "suppress-maximize-events",
+    match = { class = ".*" },
+    suppress_event = "maximize",
+})
+for _, cls in ipairs({
+    "^org\\.pulseaudio\\.pavucontrol$", "^blueman-manager$", "^nm-connection-editor$",
+    "^gnome-calculator$", "^kcalc$", "^qalculate-gtk$", "^wdisplays$", "^guvcview$",
+}) do
+    hl.window_rule({
+        name = "float-" .. cls,
+        match = { class = cls },
+        float = true,
+        center = true,
+    })
+end
+hl.window_rule({
+    name = "portal-filepicker",
+    match = { class = "^xdg-desktop-portal-gtk$", title = "^Open File.*$" },
+    float = true,
+    center = true,
+})
+hl.window_rule({
+    name = "pip",
+    match = { title = "^Picture-in-Picture$" },
+    float = true,
+    pin = true,
+})
