@@ -143,7 +143,9 @@ hl.bind(var_mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("sh ~/.config/hypr/reload
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("dms run") -- hokum systemd user servisinden gelir, exec-once'a koyma (cift instance failed yapar)
+    -- hokum systemd user servisinden gelir, exec-once'a koyma (cift instance failed yapar)
+    -- DMS: gecici systemd unit, cokerse Restart=on-failure kaldirir (paketli dms.service BusName yuzunden hokum'la cakisir)
+    hl.exec_cmd("systemd-run --user --unit=dms-shell --collect -p Restart=on-failure -p RestartSec=2 -p Type=simple /usr/bin/dms run")
     hl.exec_cmd("/usr/libexec/polkit-kde-authentication-agent-1")
     hl.exec_cmd("kwalletd6") -- Helium cookie anahtari; acma isteminde parolayi gir
     hl.exec_cmd("nm-applet --indicator &")

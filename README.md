@@ -252,7 +252,10 @@ Ayar: [DankMaterialShell/settings.json](DankMaterialShell/settings.json)
 (canlıdaki config'ten alındı, şu değişikliklerle: hava durumu ve
 bildirim düğmesi kaldırıldı — bildirimler hokum'da — güç düğmesi
 eklendi). Başlangıç sırası önemli: hokum `systemd --user` servisinden
-login'de kalkar, DMS `exec-once = dms run` ile sonra açılır. DMS'in
+login'de kalkar, DMS sonra açılır (`exec-once` artık
+`systemd-run --user --unit=dms-shell -p Restart=on-failure ... dms run`;
+paketli `dms.service`'i kullanma, `BusName=org.freedesktop.Notifications`
+istediği için hokum'la çakışır). DMS'in
 bildirim sunucusu hokum adı aldığı için "zaten kayıtlı" deyip nazikçe
 geri çekilir, DMS çökmez (canlıda doğrulandı). Hokum'u exec-once'a da
 koyma: çift instance systemd servisini failed'e düşürür (yaşandı).
