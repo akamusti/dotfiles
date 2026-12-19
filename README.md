@@ -75,7 +75,10 @@ sudo systemctl enable --now bluetooth
   açılmaz. `exec-once = kwalletd6` eklendi; ilk erişimde açma istemi
   çıkar, parolayı bir kez gir. İstemi görmezsen Helium'u kapatıp
   yeniden aç. (Cüzdan daemon'ı hiç yoksa Helium anahtarı alamaz,
-  siteler oturumsuz görünür — dosya silinmez.)
+  siteler oturumsuz görünür.) **Dikkat:** anahtar yokken açılan
+  Helium, çözemediği eski çerezleri başlangıçta siler (yaşandı,
+  geri dönüşü yok) — cüzdan hazır olmadan Helium'u ilk kez açma.
+  Kayıtlı parolalar da aynı anahtarla korunur.
 - NVIDIA kart için RPM Fusion'dan `akmod-nvidia` gerekir.
 - `hyprland-portals.conf` sadece Hyprland oturumunda okunur; Plasma
   oturumunun portal ayarı etkilenmez. XDPH kurulu değilse ekran paylaşımı
