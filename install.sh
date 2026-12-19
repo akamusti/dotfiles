@@ -15,7 +15,7 @@ for a in "$@"; do
 done
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-DIRS=(hypr waybar wofi hokum starship foot kitty xdg-desktop-portal Thunar gtk-3.0 gtk-4.0)
+DIRS=(hypr DankMaterialShell wofi hokum starship foot kitty xdg-desktop-portal Thunar gtk-3.0 gtk-4.0)
 STAMP="$(date +%F-%H%M%S)"
 BACKUP="$HOME/.config-backup/$STAMP"
 
@@ -24,7 +24,7 @@ run() { if [ "$DRY" = 1 ]; then echo "[dry-run] $*"; else echo "+ $*"; "$@"; fi;
 # --- Paketler (Fedora) -------------------------------------------------------
 PKGS="hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
 xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-waybar wofi hokum foot \
+dms wofi hokum foot \
 grim slurp cliphist wl-clipboard \
 playerctl brightnessctl libnotify wireplumber \
 network-manager-applet nm-connection-editor blueman bluez \
@@ -36,6 +36,12 @@ if [ "$NOPKG" = 0 ] && command -v dnf >/dev/null 2>&1; then
   if ! command -v Hyprland >/dev/null 2>&1 && [ "$DRY" = 0 ]; then
     run sudo dnf copr enable lionheartp/Hyprland -y
   fi
+  # DMS (DankMaterialShell, quickshell tabanli bar) COPR'dan gelir
+  if ! command -v dms >/dev/null 2>&1 && [ "$DRY" = 0 ]; then
+    run sudo dnf copr enable avengemedia/dms -y
+  fi
+  # DMS evdev manager icin input grubu onerir (yoksa WIN uyari verir, kisayollar compositor'da)
+  run sudo usermod -aG input "$USER"
   run sudo dnf install -y --skip-unavailable $PKGS
   run sudo systemctl enable --now bluetooth
   # starship Fedora reposunda yok; resmi binary'yi ~/.local/bin'e kur
@@ -52,6 +58,10 @@ if [ "$NOPKG" = 0 ] && command -v dnf >/dev/null 2>&1; then
   # swaync gitti: hokum ayni D-Bus adini kullanir, ikisi bir arada olamaz
   if rpm -q SwayNotificationCenter >/dev/null 2>&1; then
     run sudo dnf remove -y SwayNotificationCenter
+  fi
+  # waybar gitti: bar artik DMS (quickshell)
+  if rpm -q waybar >/dev/null 2>&1; then
+    run sudo dnf remove -y waybar
   fi
   run systemctl --user enable hokum.service
 else

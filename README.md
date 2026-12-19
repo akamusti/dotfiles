@@ -20,7 +20,7 @@ cd ~/dotfiles
 
 1. Fedora COPR'dan (`lionheartp/Hyprland`) Hyprland ve paketleri kurar:
    `hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker foot
-   waybar wofi hokum grim slurp cliphist wl-clipboard playerctl
+   dms wofi hokum grim slurp cliphist wl-clipboard playerctl
    brightnessctl wireplumber pavucontrol htop btop thunar ...`
    (starship Fedora'da olmadığından resmi binary'si `~/.local/bin`'e kurulur.)
 2. Varsa mevcut `~/.config/<uygulama>` klasörlerini
@@ -41,13 +41,13 @@ Manuel kurulumu tercih edenler için (install.sh'siz):
 sudo dnf copr enable lionheartp/Hyprland
 sudo dnf install hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  waybar wofi hokum foot \
+  dms wofi hokum foot \
   grim slurp cliphist wl-clipboard \
   playerctl brightnessctl libnotify wireplumber \
   network-manager-applet nm-connection-editor blueman bluez \
   pavucontrol htop btop upower rfkill \
   qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts thunar
-cp -r ~/dotfiles/hypr ~/dotfiles/waybar ~/dotfiles/foot ~/dotfiles/hokum \
+cp -r ~/dotfiles/hypr ~/dotfiles/DankMaterialShell ~/dotfiles/foot ~/dotfiles/hokum \
   ~/dotfiles/wofi ~/dotfiles/starship ~/dotfiles/xdg-desktop-portal \
   ~/dotfiles/Thunar ~/dotfiles/gtk-3.0 ~/dotfiles/gtk-4.0 ~/.config/
 cp ~/dotfiles/foot/xdg-terminals.list ~/.config/
@@ -86,12 +86,13 @@ sudo systemctl enable --now bluetooth
 ```bash
 sudo dnf remove hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  waybar wofi hokum foot \
+  dms wofi hokum foot \
   grim slurp cliphist wl-clipboard \
   playerctl brightnessctl \
   network-manager-applet nm-connection-editor blueman \
   pavucontrol thunar wdisplays guvcview
 sudo dnf copr disable lionheartp/Hyprland
+sudo dnf copr disable avengemedia/dms
 # Eski swaync kuruluysa kaldir (hokum ayni bus adini kullanir, cakisir):
 # sudo dnf remove SwayNotificationCenter
 sudo rm -f /etc/dnf/dnf.conf.d/40-musti.conf
@@ -101,7 +102,7 @@ sudo rm -f /etc/dnf/dnf.conf.d/40-musti.conf
 
 ```bash
 mkdir -p ~/.config-bak
-mv ~/.config/hypr ~/.config/waybar ~/.config/foot ~/.config/kitty ~/.config/hokum \
+mv ~/.config/hypr ~/.config/DankMaterialShell ~/.config/foot ~/.config/kitty ~/.config/hokum \
   ~/.config/wofi ~/.config/starship ~/.config/xdg-desktop-portal ~/.config/Thunar \
   ~/.config/gtk-3.0 ~/.config/gtk-4.0 ~/.config-bak/
 # .bashrc'den eval "$(starship init bash)" satırını da çıkar.
@@ -139,7 +140,7 @@ SUPER = Win tuşu. Aynı liste oturum içinde **SUPER + K** ile de açılır
 | SUPER + SHIFT + M | Oturumu kapat (Hyprland'den çıkış) |
 | SUPER + L | Ekran kilidi (hyprlock) |
 | SUPER + N | Hokum penceresi (bildirimler + ses + Bluetooth) |
-| SUPER + SHIFT + R | Hyprland + waybar/hyprpaper'ı yenile (hokum config'i canlı uygular) |
+| SUPER + SHIFT + R | Hyprland + hyprpaper'ı yenile (DMS ve hokum config'i canlı uygular) |
 | SUPER + SHIFT + V | Pano geçmişi (cliphist + wofi) |
 | SUPER + F | Tam ekran |
 | SUPER + SHIFT + F | Maksimize (tile düzeninde büyüt) |
@@ -212,22 +213,32 @@ seviyesinde: **sol ALT basılıyken mikrofon açık, bırakınca kapalı**
   iki satırı değiştir (64 = sol ALT).
 - Sağ ALT (AltGr) TR klavyede karakter yazdığı için atanmadı.
 
-### Waybar tıklamaları
+### Bar: DMS (DankMaterialShell / quickshell)
 
-| Öğe | Sol tık | Sağ tık / kaydır |
-|---|---|---|
-| Saat | Bildirim merkezi | — (takvim tooltip'te) |
-| CPU / Bellek | Sistem izleme (foot + htop) | — |
-| Dil (TR/EN) | — | — |
-| Pil | Güç profilini döndür | Pil bilgisi |
-| Bluetooth | Bluetooth yöneticisi | — |
-| Ses | Ses denetimi | Sağ: sessize al, kaydır: ses |
-| Ağ | Bağlantı düzenleyici | — |
-| Güç düğmesi | Güç menüsü | — |
+Bar waybar yerine **DMS**'dir (quickshell üstünde hazır kabuk, COPR
+`avengemedia/dms`). Eski waybar'ın aksine her simge **popup** açar;
+uygulama penceresi açan tıklama yok.
 
-Pil: sol tık güç profilini döndürür (power-profiles-daemon veya tuned
-uyumlu; ikisi de yoksa pil bilgisini gösterir), sağ tık pil bilgisini
-gösterir. KDE spin tuned kullandığı için power-profiles-daemon kurma.
+| Öğe | Tıklama |
+|---|---|
+| Kontrol merkezi düğmesi (sağdaki kaydırıcılı simge) | Ses kaydırıcısı + çıkış/mikrofon cihazları, Bluetooth, ağ, parlaklık popup'ı |
+| Saat | Takvim popup'ı |
+| Müzik | Medya popup'ı (oynat/duraklat, parça) |
+| Pil | Pil/güç popup'ı (yüzde, güç profili) |
+| CPU / Bellek | Sistem izleme popup'ı |
+| Pano düğmesi | Pano geçmişi popup'ı |
+| Güç düğmesi (powerMenuButton) | Güç menüsü popup'ı |
+| Başlatıcı düğmesi | DMS başlatıcı (SUPER+D hâlâ wofi) |
+| Workspace'ler / odak penceresi | Sol tarafta, tıklanabilir |
+
+Ayar: [DankMaterialShell/settings.json](DankMaterialShell/settings.json)
+(canlıdaki config'ten alındı, şu değişikliklerle: hava durumu ve
+bildirim düğmesi kaldırıldı — bildirimler hokum'da — güç düğmesi
+eklendi). Başlangıç sırası önemli: `exec-once` önce `hokum service`,
+sonra `dms run`. DMS'in bildirim sunucusu hokum adı aldığı için
+"zaten kayıtlı" deyip nazikçe geri çekilir, DMS çökmez (canlıda
+doğrulandı). Güç profili hâlâ Fn tuşlarından ve pil bilgisinden
+döndürülür; KDE spin tuned kullandığı için power-profiles-daemon kurma.
 
 ## Terminal: foot (ana) ve kitty (ikinci)
 
@@ -260,7 +271,7 @@ edilmezler.
 ## Tema
 
 Her şey **Catppuccin Mocha**, tek palet: `foot.ini`, `kitty/theme.conf`,
-waybar, wofi, hokum (Mocha teması), hyprlock, hypridle (renk yok), starship,
+DMS (quickshell, cornerRadius 12), wofi, hokum (Mocha teması), hyprlock, hypridle (renk yok), starship,
 hyprland sınırları (aktif: mor→mavi degrade, pasif: `#313244`).
 
 | Rol | Hex |
@@ -294,7 +305,7 @@ Kurulu swaync paketini silmek için: `sudo dnf remove SwayNotificationCenter`
   anahtarlarını bilmiyor; config bu sürüme göre yazıldı (`hokum check`
   ile doğrulandı). Ses/Bluetooth panelleri bu sürümde varsayılan açık,
   fn-osd OSD bildirimleri ilerleme çubuklu kart olarak yine görünür.
-- SUPER + N veya waybar saatine tıklamak hokum penceresini açar.
+- SUPER + N hokum penceresini açar. (DMS'in kendi bildirim düğmesi kaldırıldı, çakışmasın diye.)
   `hokum dnd toggle` ile Rahatsız Etme, `hokum dismiss --all` ile
   kartları temizleyebilirsin. Ayarı `hokum check` ile doğrulayabilirsin.
 - Fedora paketi repoda var: `sudo dnf install hokum` (install.sh kurar,
@@ -307,7 +318,7 @@ hypr/            Hyprland: conf + lua (senkron), hypridle, hyprlock,
                  hyprpaper, OSD scriptleri, launch/keybinds/reload scriptleri
 foot/            Ana terminal config'i + xdg-terminals.list
 kitty/           İkinci terminal config'i (ayrı kurmak istersen)
-waybar/ wofi/ starship/   Bar, başlatıcı/güç menüsü, prompt
+DankMaterialShell/  Bar (DMS/quickshell): settings.json
 hokum/                  Bildirimler: config.kdl + themes/mocha.kdl
 Thunar/          "Open Terminal Here" (foot açar)
 gtk-3.0/ gtk-4.0/  GTK/Hyprland uyumu (Adwaita-dark, JetBrains Mono)
