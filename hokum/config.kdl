@@ -1,0 +1,16 @@
+// Hokum — bildirim daemon'u (swaync yerine). Ayar penceresi de bu dosyayi duzenler.
+// Referans: https://github.com/anomalyco/hokum/blob/dev/docs/theming.md
+// NOT: Kurulu 0.1.3 surumu dev dokumanindaki clock/sound/modules anahtarlarini
+// bilmiyor (hokum check ile dogrulandi); o anahtarlar eklenirse check hata verir.
+// Canli kullanimdan korunanlar: stay 4, appearance dark. Tema: themes/mocha.kdl
+theme "mocha"
+
+behaviour {
+    position "top-right"
+    stay 4
+    show-at-most 5
+    pause-on-hover #true
+    do-not-disturb #false
+    appearance "dark"
+    check-for-updates #true
+}

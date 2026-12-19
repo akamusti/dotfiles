@@ -29,19 +29,19 @@
       "mode-mon-col": 1,
       "on-scroll": "calendar-scroll"
     },
-    "on-click": "swaync-client -t -sw"
+    "on-click": "hokum"
   },
   "hyprland/language": {
     "format": " {}",
-    "format-en": "EN",
-    "format-tr": "TR"
+    "format-en": "\uf0ac EN",
+    "format-tr": "\uf0ac TR"
   },
   "cpu": {
     "format": "\uf2db {usage}%",
     "on-click": "foot -e htop"
   },
   "memory": {
-    "format": "\uf0c9 {percentage}%",
+    "format": "\uf233 {percentage}%",
     "on-click": "foot -e htop"
   },
   "bluetooth": {
@@ -68,8 +68,8 @@
   },
   "network": {
     "format-wifi": "\uf1eb {essid}",
-    "format-ethernet": "\uf796 {ifname}",
-    "format-disconnected": "\ufaa9 yok",
+    "format-ethernet": "\uf0c1 {ifname}",
+    "format-disconnected": "\uf1eb yok",
     "on-click": "nm-connection-editor"
   },
   "tray": {
@@ -93,7 +93,7 @@
     "on-click-right": "sh ~/.config/hypr/fn-osd.sh battery"
   },
   "custom/power": {
-    "format": "\u23fb",
+    "format": "\uf011",
     "tooltip": "G\u00fc\u00e7 men\u00fcs\u00fc",
     "on-click": "~/.config/wofi/powermenu.sh"
   },

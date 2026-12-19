@@ -1,0 +1,29 @@
+// Mocha: Capsule yerlesimi (app ikonu, kartlar) + Catppuccin Mocha paleti.
+// Tema sadece gorunumdur; davranis config.kdl'dedir (behaviour blogu temada YASAK).
+// Palet foot/kitty/waybar ile ayni: bkz. README "Tema" bolumu.
+name "Mocha"
+
+tokens {
+    width 380
+    radius 14
+    badge-radius 8
+    padding 14
+    gap 10
+    spacing 12
+    font-size 13
+    fill "#1e1e2e"
+    text "#cdd6f4"
+    muted "#bac2de"
+    faint "#6c7086"
+    border 1 "#313244"
+    accent "#cba6f7"
+    shadow "deep"
+    mark "icon"
+}
+
+rule urgency="critical" {
+    tokens {
+        border 1 "#f38ba8"
+        accent "#f38ba8"
+    }
+}

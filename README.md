@@ -20,7 +20,7 @@ cd ~/dotfiles
 
 1. Fedora COPR'dan (`lionheartp/Hyprland`) Hyprland ve paketleri kurar:
    `hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker foot starship
-   waybar wofi swaync grim slurp swappy cliphist wl-clipboard playerctl
+   waybar wofi hokum grim slurp swappy cliphist wl-clipboard playerctl
    brightnessctl wireplumber pavucontrol htop btop thunar ...`
 2. Varsa mevcut `~/.config/<uygulama>` klasörlerini
    `~/.config-backup/<tarih>/` altına **yedekler**, sonra repodaki
@@ -40,13 +40,13 @@ Manuel kurulumu tercih edenler için (install.sh'siz):
 sudo dnf copr enable lionheartp/Hyprland
 sudo dnf install hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  waybar wofi swaync foot starship \
+  waybar wofi hokum foot starship \
   grim slurp swappy cliphist wl-clipboard \
   playerctl brightnessctl libnotify wireplumber \
   network-manager-applet nm-connection-editor blueman bluez \
   pavucontrol htop btop upower rfkill \
   qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts thunar
-cp -r ~/dotfiles/hypr ~/dotfiles/waybar ~/dotfiles/foot ~/dotfiles/swaync \
+cp -r ~/dotfiles/hypr ~/dotfiles/waybar ~/dotfiles/foot ~/dotfiles/hokum \
   ~/dotfiles/wofi ~/dotfiles/starship ~/dotfiles/xdg-desktop-portal \
   ~/dotfiles/Thunar ~/dotfiles/gtk-3.0 ~/dotfiles/gtk-4.0 ~/.config/
 cp ~/dotfiles/foot/xdg-terminals.list ~/.config/
@@ -84,12 +84,14 @@ sudo systemctl enable --now bluetooth
 ```bash
 sudo dnf remove hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  waybar wofi swaync foot starship \
+  waybar wofi hokum foot starship \
   grim slurp swappy cliphist wl-clipboard \
   playerctl brightnessctl \
   network-manager-applet nm-connection-editor blueman \
   pavucontrol thunar wdisplays guvcview
 sudo dnf copr disable lionheartp/Hyprland
+# Eski swaync kuruluysa kaldir (hokum ayni bus adini kullanir, cakisir):
+# sudo dnf remove SwayNotificationCenter
 sudo rm -f /etc/dnf/dnf.conf.d/40-musti.conf
 ```
 
@@ -97,7 +99,7 @@ sudo rm -f /etc/dnf/dnf.conf.d/40-musti.conf
 
 ```bash
 mkdir -p ~/.config-bak
-mv ~/.config/hypr ~/.config/waybar ~/.config/foot ~/.config/kitty ~/.config/swaync \
+mv ~/.config/hypr ~/.config/waybar ~/.config/foot ~/.config/kitty ~/.config/hokum \
   ~/.config/wofi ~/.config/starship ~/.config/xdg-desktop-portal ~/.config/Thunar \
   ~/.config/gtk-3.0 ~/.config/gtk-4.0 ~/.config-bak/
 # .bashrc'den eval "$(starship init bash)" satırını da çıkar.
@@ -134,8 +136,8 @@ SUPER = Win tuşu. Aynı liste oturum içinde **SUPER + K** ile de açılır
 | SUPER + X | Güç menüsü (wofi: kilit/çıkış/uyku/hibernate/yeniden başlat/kapat) |
 | SUPER + SHIFT + M | Oturumu kapat (Hyprland'den çıkış) |
 | SUPER + L | Ekran kilidi (hyprlock) |
-| SUPER + N | Bildirim merkezi (swaync) |
-| SUPER + SHIFT + R | Hyprland + waybar/swaync/hyprpaper'ı yenile |
+| SUPER + N | Hokum penceresi (bildirimler + ses + Bluetooth) |
+| SUPER + SHIFT + R | Hyprland + waybar/hyprpaper'ı yenile (hokum config'i canlı uygular) |
 | SUPER + SHIFT + V | Pano geçmişi (cliphist + wofi) |
 | SUPER + F | Tam ekran |
 | SUPER + SHIFT + F | Maksimize (tile düzeninde büyüt) |
@@ -250,7 +252,7 @@ edilmezler.
 ## Tema
 
 Her şey **Catppuccin Mocha**, tek palet: `foot.ini`, `kitty/theme.conf`,
-waybar, wofi, swaync, hyprlock, hypridle (renk yok), starship,
+waybar, wofi, hokum (Mocha teması), hyprlock, hypridle (renk yok), starship,
 hyprland sınırları (aktif: mor→mavi degrade, pasif: `#313244`).
 
 | Rol | Hex |
@@ -267,6 +269,29 @@ hyprland sınırları (aktif: mor→mavi degrade, pasif: `#313244`).
 Blur HyprMod'un ürettiği `hyprland-gui.conf`'ta bir ara kapalıydı;
 artık açık (size 8, 2 pass) ve gaps ana config'le aynı (6/14).
 
+## Bildirimler: Hokum (swaync gitti)
+
+Bildirim daemon'u **Hokum**'dur (`systemd --user hokum.service`,
+`exec-once = hokum service` ile başlar; ayrıca ilk bildirimde D-Bus
+activation ile de kalkar). swaync kaldırıldı: iki daemon aynı
+`org.freedesktop.Notifications` adını kullanamadığı için çakışıyordu.
+Kurulu swaync paketini silmek için: `sudo dnf remove SwayNotificationCenter`
+
+- Config: [hokum/config.kdl](hokum/config.kdl)
+  (`theme "mocha"`, behaviour: sağ üst, 4 sn, azami 5 kart, hover'da
+  duraklat, karanlık, 24h saat) + [hokum/themes/mocha.kdl](hokum/themes/mocha.kdl)
+  (Capsule yerleşimi + Mocha paleti, kritik bildirimde kırmızı).
+  Canlı config'deki `stay 4` + `appearance "dark"` korundu.
+- Not: Kurulu hokum 0.1.3, dev dokümanındaki `clock`/`sound`/`modules`
+  anahtarlarını bilmiyor; config bu sürüme göre yazıldı (`hokum check`
+  ile doğrulandı). Ses/Bluetooth panelleri bu sürümde varsayılan açık,
+  fn-osd OSD bildirimleri ilerleme çubuklu kart olarak yine görünür.
+- SUPER + N veya waybar saatine tıklamak hokum penceresini açar.
+  `hokum dnd toggle` ile Rahatsız Etme, `hokum dismiss --all` ile
+  kartları temizleyebilirsin. Ayarı `hokum check` ile doğrulayabilirsin.
+- Fedora paketi repoda var: `sudo dnf install hokum` (install.sh kurar,
+  `systemctl --user enable --now hokum.service` yapar).
+
 ## Repo yapısı
 
 ```
@@ -274,7 +299,8 @@ hypr/            Hyprland: conf + lua (senkron), hypridle, hyprlock,
                  hyprpaper, OSD scriptleri, launch/keybinds/reload scriptleri
 foot/            Ana terminal config'i + xdg-terminals.list
 kitty/           İkinci terminal config'i (ayrı kurmak istersen)
-waybar/ wofi/ swaync/ starship/   Bar, başlatıcı/güç menüsü, bildirimler, prompt
+waybar/ wofi/ starship/   Bar, başlatıcı/güç menüsü, prompt
+hokum/                  Bildirimler: config.kdl + themes/mocha.kdl
 Thunar/          "Open Terminal Here" (foot açar)
 gtk-3.0/ gtk-4.0/  GTK/Hyprland uyumu (Adwaita-dark, JetBrains Mono)
 xdg-desktop-portal/  Ekran paylaşımı için portal tercihi

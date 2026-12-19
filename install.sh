@@ -15,7 +15,7 @@ for a in "$@"; do
 done
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-DIRS=(hypr waybar wofi swaync starship foot kitty xdg-desktop-portal Thunar gtk-3.0 gtk-4.0)
+DIRS=(hypr waybar wofi hokum starship foot kitty xdg-desktop-portal Thunar gtk-3.0 gtk-4.0)
 STAMP="$(date +%F-%H%M%S)"
 BACKUP="$HOME/.config-backup/$STAMP"
 
@@ -24,7 +24,7 @@ run() { if [ "$DRY" = 1 ]; then echo "[dry-run] $*"; else echo "+ $*"; "$@"; fi;
 # --- Paketler (Fedora) -------------------------------------------------------
 PKGS="hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker \
 xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-waybar wofi swaync foot starship \
+waybar wofi hokum foot starship \
 grim slurp swappy cliphist wl-clipboard \
 playerctl brightnessctl libnotify wireplumber \
 network-manager-applet nm-connection-editor blueman bluez \
@@ -38,6 +38,11 @@ if [ "$NOPKG" = 0 ] && command -v dnf >/dev/null 2>&1; then
   fi
   run sudo dnf install -y $PKGS
   run sudo systemctl enable --now bluetooth
+  # swaync gitti: hokum ayni D-Bus adini kullanir, ikisi bir arada olamaz
+  if rpm -q SwayNotificationCenter >/dev/null 2>&1; then
+    run sudo dnf remove -y SwayNotificationCenter
+  fi
+  run systemctl --user enable hokum.service
 else
   echo "Paket kurulumu atlandi (--no-packages ya da dnf yok)."
 fi
