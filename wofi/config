@@ -1,0 +1,13 @@
+show=drun
+location=center
+width=600
+height=520
+lines=8
+columns=1
+matching=fuzzy
+insensitive=true
+allow_images=true
+image_size=28
+hide_scroll=true
+gtk_dark=true
+term=foot
