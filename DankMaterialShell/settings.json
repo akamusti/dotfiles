@@ -45,6 +45,7 @@
         "cpuUsage",
         "memUsage",
         "battery",
+        "systemUpdate",
         "controlCenterButton",
         "powerMenuButton"
       ],
@@ -126,6 +127,12 @@
     "valid": true
   },
   "configVersion": 18,
+  "updaterHideWidget": false,
+  "updaterCheckOnStart": true,
+  "updaterIntervalSeconds": 3600,
+  "updaterIncludeFlatpak": true,
+  "updaterAllowAUR": true,
+  "updaterIgnoredPackages": [],
   "currentThemeName": "custom",
   "currentThemeCategory": "custom",
   "customThemeFile": "~/.config/DankMaterialShell/themes/mocha.json"

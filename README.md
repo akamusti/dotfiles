@@ -238,6 +238,7 @@ uygulama penceresi açan tıklama yok.
 | Pil | Pil/güç popup'ı (yüzde, güç profili) |
 | CPU / Bellek | Sistem izleme popup'ı |
 | Pano düğmesi | Pano geçmişi popup'ı |
+| Güncelleme düğmesi (systemUpdate) | Sistem güncellemelerini sayar; popup'tan güncelleme kontrolü ve "Tümünü Güncelle" işlemi |
 | Güç düğmesi (powerMenuButton) | Güç menüsü popup'ı |
 | Başlatıcı düğmesi | DMS başlatıcı (SUPER+D hâlâ wofi) |
 | Workspace'ler / odak penceresi | Sol tarafta, tıklanabilir |
