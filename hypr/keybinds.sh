@@ -28,7 +28,7 @@ SUPER + N                 Bildirim merkezi       |  SUPER + SHIFT + V      Pano 
 SUPER + SHIFT + R         Hyprland + barları yenile
                                                            
 Ekran görüntüsü:
-Print                     Bölge seç, swappy ile düzenle
+Print                     Bölge seç, flameshot editörü ile düzenle
 SHIFT + Print             Bölge → pano
 SUPER + Print             Pencere → pano         |  SUPER + SHIFT + Print  Tam ekran → dosya
                                                            

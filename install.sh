@@ -22,10 +22,10 @@ BACKUP="$HOME/.config-backup/$STAMP"
 run() { if [ "$DRY" = 1 ]; then echo "[dry-run] $*"; else echo "+ $*"; "$@"; fi; }
 
 # --- Paketler (Fedora) -------------------------------------------------------
-PKGS="hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker \
+PKGS="hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
 xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
 waybar wofi hokum foot starship \
-grim slurp swappy cliphist wl-clipboard \
+grim slurp cliphist wl-clipboard \
 playerctl brightnessctl libnotify wireplumber \
 network-manager-applet nm-connection-editor blueman bluez \
 pavucontrol htop btop upower rfkill \

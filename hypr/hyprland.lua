@@ -158,10 +158,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("blueman-applet &")
 end)
 
-hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --raw | swappy -f -"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard"))
-hl.bind(var_mainMod .. " + Print", hl.dsp.exec_cmd("hyprshot -m window --clipboard"))
-hl.bind(var_mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("mkdir -p ~/Pictures && grim ~/Pictures/screenshot-$(date +%F-%H%M%S).png"))
+hl.bind("Print", hl.dsp.exec_cmd("sh ~/.config/hypr/screenshot.sh region"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("sh ~/.config/hypr/screenshot.sh region-clip"))
+hl.bind(var_mainMod .. " + Print", hl.dsp.exec_cmd("sh ~/.config/hypr/screenshot.sh window"))
+hl.bind(var_mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("sh ~/.config/hypr/screenshot.sh full"))
 
 -- HyprMod managed settings
 require("hyprland-gui")

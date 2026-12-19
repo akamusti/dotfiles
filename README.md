@@ -19,8 +19,8 @@ cd ~/dotfiles
 `install.sh` şunları yapar:
 
 1. Fedora COPR'dan (`lionheartp/Hyprland`) Hyprland ve paketleri kurar:
-   `hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker foot starship
-   waybar wofi hokum grim slurp swappy cliphist wl-clipboard playerctl
+   `hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker foot starship
+   waybar wofi hokum grim slurp cliphist wl-clipboard playerctl
    brightnessctl wireplumber pavucontrol htop btop thunar ...`
 2. Varsa mevcut `~/.config/<uygulama>` klasörlerini
    `~/.config-backup/<tarih>/` altına **yedekler**, sonra repodaki
@@ -38,10 +38,10 @@ Manuel kurulumu tercih edenler için (install.sh'siz):
 
 ```bash
 sudo dnf copr enable lionheartp/Hyprland
-sudo dnf install hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker \
+sudo dnf install hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
   waybar wofi hokum foot starship \
-  grim slurp swappy cliphist wl-clipboard \
+  grim slurp cliphist wl-clipboard \
   playerctl brightnessctl libnotify wireplumber \
   network-manager-applet nm-connection-editor blueman bluez \
   pavucontrol htop btop upower rfkill \
@@ -82,10 +82,10 @@ sudo systemctl enable --now bluetooth
    qt6-qtwayland gibi KDE'nin de kullandıklarını bırak):
 
 ```bash
-sudo dnf remove hyprland hyprpaper hyprlock hypridle hyprshot hyprpicker \
+sudo dnf remove hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
   waybar wofi hokum foot starship \
-  grim slurp swappy cliphist wl-clipboard \
+  grim slurp cliphist wl-clipboard \
   playerctl brightnessctl \
   network-manager-applet nm-connection-editor blueman \
   pavucontrol thunar wdisplays guvcview
@@ -179,10 +179,16 @@ yönetilir: uygulama yoksa OSD bildirimi verir.
 
 | Tuş | İş |
 |---|---|
-| Print | Bölge seç, swappy ile düzenle |
+| Print | Bölge seç, flameshot editörü ile düzenle (çizim/metin/kaydet/kopyala) |
 | SHIFT + Print | Bölgeyi panoya kopyala |
 | SUPER + Print | Pencereyi panoya kopyala |
 | SUPER + SHIFT + Print | Tam ekranı `~/Pictures` altına kaydet |
+
+Araç [hypr/screenshot.sh](hypr/screenshot.sh): bölge/pencere `flameshot gui`,
+tam ekran `flameshot full`. Pencere geometrisi `hyprctl activewindow` + `jq`
+ile alınır. grim/slurp paketleri flameshot'ın Wayland arka ucunun
+bağımlılığı olarak kalıyor; swappy ve hyprshot kaldırıldı. Flameshot'ın
+kendi ayarı `~/.config/flameshot/` altındadır, repo ezmez.
 
 ### Laptop Fn tuşları (F1..F12)
 
