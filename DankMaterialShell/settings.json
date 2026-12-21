@@ -8,8 +8,8 @@
   },
   "weatherEnabled": false,
   "cursorSettings": {
-    "theme": "MacOS-Tahoe-Cursor",
-    "size": 24,
+    "theme": "MacOS-TahoeX-Cursor",
+    "size": 32,
     "niri": {
       "hideWhenTyping": false,
       "hideAfterInactiveMs": 0
