@@ -15,7 +15,7 @@ for a in "$@"; do
 done
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-DIRS=(hypr DankMaterialShell wofi hokum starship foot kitty xdg-desktop-portal Thunar gtk-3.0 gtk-4.0)
+DIRS=(hypr DankMaterialShell wofi hokum starship foot kitty xdg-desktop-portal gtk-3.0 gtk-4.0)
 STAMP="$(date +%F-%H%M%S)"
 BACKUP="$HOME/.config-backup/$STAMP"
 
@@ -29,7 +29,7 @@ grim slurp cliphist wl-clipboard \
 playerctl brightnessctl libnotify wireplumber \
 network-manager-applet nm-connection-editor blueman bluez \
 pavucontrol htop btop upower rfkill \
-qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts thunar kf6-kwallet"
+qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts dolphin dolphin-plugins kf6-kwallet"
 OPTIONAL="Burada olmayanlar sorun degil (ilgili tus OSd bildirimi verir): kitty gnome-calculator guvcview thunderbird wdisplays"
 
 if [ "$NOPKG" = 0 ] && command -v dnf >/dev/null 2>&1; then
@@ -84,7 +84,9 @@ for d in "${DIRS[@]}"; do
   if [ "$DRY" = 0 ]; then cp -r "$REPO/$d/." "$HOME/.config/$d/"; else echo "[dry-run] cp -r $REPO/$d/. ~/.config/$d/"; fi
 done
 
-# xdg-terminal-exec varsayilani foot olsun (Thunar 'Open Terminal Here', uygulamalar)
+# Dolphin'in dosya yoneticisi MIME varsayilani olsun.
+run xdg-mime default org.kde.dolphin.desktop inode/directory application/x-directory
+# xdg-terminal-exec varsayilani foot olsun (uygulamalar)
 run install -m644 "$REPO/foot/xdg-terminals.list" "$HOME/.config/xdg-terminals.list"
 
 # Calistirilabilir scriptler (repoda mode kaybolsa bile)

@@ -11,8 +11,8 @@ case "$1" in
     B=$(first firefox chromium google-chrome google-chrome-stable brave-browser)
     [ -n "$B" ] && exec "$B" || xdg-open https://duckduckgo.com >/dev/null 2>&1 & ;;
   files)
-    F=$(first dolphin nautilus thunar)
-    [ -n "$F" ] && exec "$F" || note "Dosya yöneticisi yok (thunar kur)" ;;
+    F=$(first dolphin nautilus thunar pcmanfm-qt)
+    [ -n "$F" ] && exec "$F" || note "Dosya yöneticisi yok (Dolphin kur)" ;;
   calc)
     C=$(first gnome-calculator kcalc qalculate-gtk)
     [ -n "$C" ] && exec "$C" || note "Hesap makinesi yok" ;;

@@ -21,7 +21,7 @@ cd ~/dotfiles
 1. Fedora COPR'dan (`lionheartp/Hyprland`) Hyprland ve paketleri kurar:
    `hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker foot
    dms wofi hokum grim slurp cliphist wl-clipboard playerctl
-   brightnessctl wireplumber pavucontrol htop btop thunar ...`
+   brightnessctl wireplumber pavucontrol htop btop dolphin ...`
    (starship Fedora'da olmadığından resmi binary'si `~/.local/bin`'e kurulur.)
 2. Varsa mevcut `~/.config/<uygulama>` klasörlerini
    `~/.config-backup/<tarih>/` altına **yedekler**, sonra repodaki
@@ -29,6 +29,7 @@ cd ~/dotfiles
    `dank-colors.ini`si, silinmez).
 3. Scriptlere `+x` verir, `starship` satırını `~/.bashrc`'ye ekler,
    `~/.config/xdg-terminals.list` ile varsayılan terminali **foot** yapar,
+   Dolphin'ı varsayılan dosya yöneticisi yapar,
    DNF drop-in'ini `/etc/dnf/dnf.conf.d/40-musti.conf` olarak kurar.
 
 Oturumu kapat, giriş ekranında **Hyprland**'i seç, gir. Her şey
@@ -46,11 +47,12 @@ sudo dnf install hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   playerctl brightnessctl libnotify wireplumber \
   network-manager-applet nm-connection-editor blueman bluez \
   pavucontrol htop btop upower rfkill \
-  qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts thunar
+  qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts dolphin dolphin-plugins
 cp -r ~/dotfiles/hypr ~/dotfiles/DankMaterialShell ~/dotfiles/foot ~/dotfiles/hokum \
   ~/dotfiles/wofi ~/dotfiles/starship ~/dotfiles/xdg-desktop-portal \
-  ~/dotfiles/Thunar ~/dotfiles/gtk-3.0 ~/dotfiles/gtk-4.0 ~/.config/
+  ~/dotfiles/gtk-3.0 ~/dotfiles/gtk-4.0 ~/.config/
 cp ~/dotfiles/foot/xdg-terminals.list ~/.config/
+xdg-mime default org.kde.dolphin.desktop inode/directory application/x-directory
 chmod +x ~/.config/hypr/*.sh ~/.config/wofi/powermenu.sh
 echo 'eval "$(starship init bash)"' >> ~/.bashrc
 # starship Fedora reposunda yok; binary: curl -fLo /tmp/starship.tar.gz https://github.com/starship/starship/releases/latest/download/starship-$(uname -m)-unknown-linux-gnu.tar.gz && tar -xzf /tmp/starship.tar.gz -C ~/.local/bin starship
@@ -101,7 +103,7 @@ sudo dnf remove hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   grim slurp cliphist wl-clipboard \
   playerctl brightnessctl \
   network-manager-applet nm-connection-editor blueman \
-  pavucontrol thunar wdisplays guvcview
+  pavucontrol dolphin dolphin-plugins wdisplays guvcview
 sudo dnf copr disable lionheartp/Hyprland
 sudo dnf copr disable avengemedia/dms
 # Eski swaync kuruluysa kaldir (hokum ayni bus adini kullanir, cakisir):
@@ -114,7 +116,7 @@ sudo rm -f /etc/dnf/dnf.conf.d/40-musti.conf
 ```bash
 mkdir -p ~/.config-bak
 mv ~/.config/hypr ~/.config/DankMaterialShell ~/.config/foot ~/.config/kitty ~/.config/hokum \
-  ~/.config/wofi ~/.config/starship ~/.config/xdg-desktop-portal ~/.config/Thunar \
+  ~/.config/wofi ~/.config/starship ~/.config/xdg-desktop-portal \
   ~/.config/gtk-3.0 ~/.config/gtk-4.0 ~/.config-bak/
 # .bashrc'den eval "$(starship init bash)" satırını da çıkar.
 # ~/.config-backup/ altındaki kurulum öncesi yedekler durur.
@@ -173,7 +175,7 @@ SUPER = Win tuşu. Aynı liste oturum içinde **SUPER + K** ile de açılır
 | Tuş | İş |
 |---|---|
 | SUPER + SHIFT + Return / B | Tarayıcı (varsayılan tarayıcı) |
-| SUPER + SHIFT + E | Dosya yöneticisi |
+| SUPER + SHIFT + E | Dolphin dosya yöneticisi |
 | SUPER + SHIFT + C | Hesap makinesi |
 | SUPER + SHIFT + Escape | Sistem izleme (foot içinde btop, yoksa htop) |
 
@@ -268,9 +270,9 @@ döndürülür; KDE spin tuned kullandığı için power-profiles-daemon kurma.
 
 ## Terminal: foot (ana) ve kitty (ikinci)
 
-Ana terminal **foot**'tur (`foot/foot.ini`): SUPER+Return, Thunar'ın
-"Open Terminal Here" eylemi ve `xdg-terminals.list` üzerinden tüm
-uygulamalar foot kullanır. Eski canlı foot ayarınızdaki
+Ana terminal **foot**'tur (`foot/foot.ini`): SUPER+Return ve
+`xdg-terminals.list` üzerinden varsayılan terminal olarak foot kullanılır.
+Eski canlı foot ayarınızdaki
 JetBrains Mono 11pt, alfa 0.92 ve padding korunmuştur.
 
 | Tuş (foot) | İş |
@@ -347,7 +349,7 @@ foot/            Ana terminal config'i + xdg-terminals.list
 kitty/           İkinci terminal config'i (ayrı kurmak istersen)
 DankMaterialShell/  Bar (DMS/quickshell): settings.json
 hokum/                  Bildirimler: config.kdl + themes/mocha.kdl
-Thunar/          "Open Terminal Here" (foot açar)
+Dolphin           KDE dosya yöneticisi (sistem paketi)
 gtk-3.0/ gtk-4.0/  GTK/Hyprland uyumu (Adwaita-dark, JetBrains Mono)
 xdg-desktop-portal/  Ekran paylaşımı için portal tercihi
 dnf/             DNF5 drop-in'i (/etc/dnf/dnf.conf.d/)
