@@ -168,6 +168,11 @@ hl.bind(var_mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("sh ~/.config/hypr/sc
 -- HyprMod managed settings
 require("hyprland-gui")
 
+-- DMS generates this file when cursor settings are configured.
+if package.searchpath("dms.cursor", package.path) then
+    require("dms.cursor")
+end
+
 -- ses/parlaklik OSD + medya + eksik tuslar (tek kopya)
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("~/.config/hypr/vol-osd.sh mute"), {
     locked = true,
