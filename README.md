@@ -260,6 +260,20 @@ başlıyor, DMS'in sonradan ürettiği env compositor imlecini
 düzeltmiyor. Temayı değiştirirsen DMS ayarından değiştir, sonra
 `uwsm/env.d/90-cursor.env` + config env'lerini de hizala.
 
+İmleç teması deposu (isteğe bağlı): [akamusti/MacOS-TahoeX-Cursor](https://github.com/akamusti/MacOS-TahoeX-Cursor)
+— macOS Tahoe esinli Xcursor teması. İsteyen kurup DMS ayarından
+(`cursorSettings.theme: MacOS-TahoeX-Cursor`) etkinleştirebilir:
+
+```bash
+git clone https://github.com/akamusti/MacOS-TahoeX-Cursor ~/.icons/MacOS-TahoeX-Cursor
+# sonra DMS ayarlarından imleç temasını MacOS-TahoeX-Cursor seç
+# (veya KDE'de: plasma-apply-cursortheme MacOS-TahoeX-Cursor)
+```
+
+Varsayılan kurulum yukarıdaki gibi `MacOS-Tahoe-Cursor` (33) kullanır;
+TahoeX'i seçersen `uwsm/env.d/90-cursor.env` ve config env'lerindeki
+tema adını da aynı şekilde değiştir.
+
 Ayar: [DankMaterialShell/settings.json](DankMaterialShell/settings.json)
 (canlıdaki config'ten alındı, şu değişikliklerle: hava durumu ve
 bildirim düğmesi kaldırıldı — bildirimler hokum'da — güç düğmesi
