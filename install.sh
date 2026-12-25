@@ -15,7 +15,7 @@ for a in "$@"; do
 done
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-DIRS=(hypr DankMaterialShell wofi hokum starship foot kitty xdg-desktop-portal gtk-3.0 gtk-4.0)
+DIRS=(hypr DankMaterialShell wofi hokum starship foot kitty xdg-desktop-portal gtk-3.0 gtk-4.0 uwsm)
 STAMP="$(date +%F-%H%M%S)"
 BACKUP="$HOME/.config-backup/$STAMP"
 
@@ -24,7 +24,7 @@ run() { if [ "$DRY" = 1 ]; then echo "[dry-run] $*"; else echo "+ $*"; "$@"; fi;
 # --- Paketler (Fedora) -------------------------------------------------------
 PKGS="hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
 xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-dms wofi hokum foot \
+dms wofi hokum hex foot \
 grim slurp cliphist wl-clipboard \
 playerctl brightnessctl libnotify wireplumber \
 network-manager-applet nm-connection-editor blueman bluez \
@@ -64,6 +64,7 @@ if [ "$NOPKG" = 0 ] && command -v dnf >/dev/null 2>&1; then
     run sudo dnf remove -y waybar
   fi
   run systemctl --user enable hokum.service
+  run systemctl --user enable hex.service
 else
   echo "Paket kurulumu atlandi (--no-packages ya da dnf yok)."
 fi

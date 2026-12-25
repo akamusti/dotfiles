@@ -15,7 +15,7 @@ SUPER + SHIFT + ←↑↓→      Pencereyi taşı
 SUPER + CTRL + ←↑↓→       Pencereyi yeniden boyutlandır
 SUPER + 1..9,0            Workspace 1..10        |  SUPER + SHIFT + 1..0   Pencereyi taşı
 SUPER + fare tekerleği    Workspace değiştir     |  SUPER + sürükle        Taşı / boyutlandır
-ALT + Return / Space / Q  Terminal / başlatıcı / kapat (legacy)
+ALT + Return / Q          Terminal / kapat (legacy)  |  ALT + Space  Hex dikte aç/kapat
                                                            
 Uygulamalar (SUPER + SHIFT):
 SHIFT + Return / B        Tarayıcı               |  SHIFT + E              Dosya yöneticisi

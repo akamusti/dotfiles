@@ -146,7 +146,8 @@ SUPER = Win tuşu. Aynı liste oturum içinde **SUPER + K** ile de açılır
 |---|---|
 | SUPER + Return / T, ALT + Return | Terminal (**foot**) |
 | SUPER + CTRL + Return | İkinci terminal (kitty, kuruluysa) |
-| SUPER + D / Space, ALT + Space | Uygulama başlatıcı (wofi) |
+| SUPER + D / Space | Uygulama başlatıcı (wofi) |
+| ALT + Space | **Hex dikte başlat/durdur** (`hex dictation toggle`, `hex.service` login'de çalışır) |
 | SUPER + K | Kısayol sayfası (bu liste) |
 | SUPER + Q, ALT + Q | Pencereyi kapat |
 | SUPER + X | Güç menüsü (wofi: kilit/çıkış/uyku/hibernate/yeniden başlat/kapat) |
@@ -250,6 +251,14 @@ Renk teması: `custom` tema, [DankMaterialShell/themes/mocha.json](DankMaterialS
 surface `#1e1e2e`, surfaceVariant `#313244`, secondary `#89b4fa`...).
 DMS bu temadan GTK/Qt/Firefox renklerini de matugen şablonlarıyla üretir.
 Tema dosyası `~/.config/DankMaterialShell/themes/mocha.json` olarak kurulur.
+
+İmleç: DMS ayarlarındaki `cursorSettings` (`MacOS-Tahoe-Cursor`, 33)
+kaynak gerçek. Hyprland/lua/conf env'leri, GTK ayarları ve
+`uwsm/env.d/90-cursor.env` aynı temayı Hyprland **açılmadan önce**
+belirler — yoksa compositor açılışta varsayılan (mor) imleçle
+başlıyor, DMS'in sonradan ürettiği env compositor imlecini
+düzeltmiyor. Temayı değiştirirsen DMS ayarından değiştir, sonra
+`uwsm/env.d/90-cursor.env` + config env'lerini de hizala.
 
 Ayar: [DankMaterialShell/settings.json](DankMaterialShell/settings.json)
 (canlıdaki config'ten alındı, şu değişikliklerle: hava durumu ve
