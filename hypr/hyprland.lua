@@ -124,6 +124,18 @@ for i = 1, 10 do
 end
 hl.bind(var_mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(var_mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+
+-- Dort parmak touchpad hareketleri (klavye kisayollari aynen kalir).
+hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
+hl.gesture({
+    fingers = 4,
+    direction = "up",
+    action = function()
+        hl.exec_cmd("pgrep -x wofi >/dev/null || wofi --show drun")
+    end,
+})
+hl.gesture({ fingers = 4, direction = "down", action = "special", workspace_name = "magic" })
+
 hl.bind(var_mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(var_mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(var_mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
