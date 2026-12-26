@@ -1,5 +1,5 @@
 #!/bin/bash
-vol() { wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk "{print int($2*100)}"; }
+vol() { wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100+0.5)}'; }
 case "$1" in
   mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
     wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED \

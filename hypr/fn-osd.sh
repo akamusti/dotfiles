@@ -5,8 +5,8 @@
 
 note() { notify-send -a OSD -r "$1" -t 1500 "${@:2}"; }
 
-vol() { wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{print int($2*100)}'; }
-mic_vol() { wpctl get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null | awk '{print int($2*100)}'; }
+vol() { wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{print int($2*100+0.5)}'; }
+mic_vol() { wpctl get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null | awk '{print int($2*100+0.5)}'; }
 
 kbd_dev() {
   # Klavye arka ışığı cihazını otomatik bul (thinkpad, asus, generic...)
@@ -63,7 +63,11 @@ case "$1" in
   # ---- Kablosuz / Uçak modu (genelde Fn+F8, XF86WLAN / XF86RFKill) ----
   wifi)
     if command -v nmcli >/dev/null; then
-      nmcli radio wifi toggle
+      if [ "$(LC_ALL=C nmcli radio wifi)" = "enabled" ]; then
+        nmcli radio wifi off || exit 1
+      else
+        nmcli radio wifi on || exit 1
+      fi
       S=$(nmcli radio wifi 2>/dev/null); note 9996 "Wi-Fi: $S"
     else note 9996 "nmcli yok"; fi ;;
   airplane)
@@ -71,18 +75,30 @@ case "$1" in
       BLOCKED=$(rfkill list wifi 2>/dev/null | grep -qi "soft blocked: yes" && echo yes || echo no)
       if [ "$BLOCKED" = "yes" ]; then rfkill unblock all; note 9996 "Uçak modu kapalı"
       else rfkill block all; note 9996 "Uçak modu açık"; fi
-    elif command -v nmcli >/dev/null; then nmcli radio all toggle; note 9996 "Tüm radyolar değişti"
+    elif command -v nmcli >/dev/null; then
+      if LC_ALL=C nmcli -t -f WIFI,WWAN radio | grep -q enabled; then
+        nmcli radio all off || exit 1
+      else
+        nmcli radio all on || exit 1
+      fi
+      note 9996 "Tüm radyolar değişti"
     else note 9996 "rfkill/nmcli yok"; fi ;;
   bluetooth)
     if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then bluetoothctl power off >/dev/null 2>&1; note 9996 "Bluetooth kapalı"
     else bluetoothctl power on >/dev/null 2>&1; note 9996 "Bluetooth açık"; fi ;;
 
   # ---- Touchpad (genelde Fn+F9, XF86TouchpadToggle) ----
-  touchpad)
-    # Hyprland: input:touchpad:enabled durumunu çevir
-    CUR=$(hyprctl getoption input:touchpad:enabled 2>/dev/null | awk '/^int:/ {print $2}')
-    if [ "$CUR" = "1" ]; then hyprctl keyword input:touchpad:enabled false >/dev/null; note 9997 "Touchpad kapalı"
-    else hyprctl keyword input:touchpad:enabled true >/dev/null; note 9997 "Touchpad açık"; fi ;;
+  touchpad|touchpad-on|touchpad-off)
+    MODE=toggle
+    [ "$1" = touchpad-on ] && MODE=on
+    [ "$1" = touchpad-off ] && MODE=off
+    RESULT=$(hyprctl eval "dofile(os.getenv(\"HOME\") .. \"/.config/hypr/touchpad.lua\")(\"$MODE\")")
+    case "$RESULT" in
+      *dotfiles-touchpad:on*) note 9997 "Touchpad açık" ;;
+      *dotfiles-touchpad:off*) note 9997 "Touchpad kapalı" ;;
+      *dotfiles-touchpad:missing*) note 9997 "Touchpad bulunamadı" ;;
+      *) note 9997 "Touchpad ayarı uygulanamadı"; exit 1 ;;
+    esac ;;
 
   # ---- Ekran çıkışı / projeksiyon (genelde Fn+F7, XF86Display) ----
   display)

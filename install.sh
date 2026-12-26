@@ -71,14 +71,15 @@ fi
 echo "$OPTIONAL"
 
 # --- Configler ---------------------------------------------------------------
-mkdir -p "$HOME/.config" "$HOME/Pictures"
+run mkdir -p "$HOME/.config" "$HOME/Pictures"
 for d in "${DIRS[@]}"; do
   [ -d "$REPO/$d" ] || continue
   if [ -e "$HOME/.config/$d" ]; then
     if [ "$DRY" = 1 ]; then
       echo "[dry-run] yedekle ~/.config/$d -> $BACKUP/$d ; kopyala $REPO/$d"
     else
-      mkdir -p "$BACKUP"; cp -a "$HOME/.config/$d" "$BACKUP/$d"
+      mkdir -p "$BACKUP/$d"
+      cp -a "$HOME/.config/$d/." "$BACKUP/$d/"
       echo "yedek: ~/.config/$d -> $BACKUP/$d"
     fi
   fi
