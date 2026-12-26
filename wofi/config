@@ -2,10 +2,15 @@ show=drun
 location=center
 width=600
 height=520
-lines=8
+# Keep pixel height stable while filtering; lines overrides height.
+dynamic_lines=false
 columns=1
-matching=fuzzy
+# Match application names rather than fuzzy matches across desktop metadata.
+matching=contains
 insensitive=true
+drun-ignore_metadata=true
+parse_search=true
+filter_rate=25
 allow_images=true
 image_size=28
 hide_scroll=true
