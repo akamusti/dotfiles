@@ -10,9 +10,6 @@ SUPER + F                 Tam ekran              |  SUPER + SHIFT + F      Maksi
 SUPER + V                 Yüzer/tile             |  SUPER + P              Pseudotile
 SUPER + J                 Split yönü değiştir    |  SUPER + S              Scratchpad (özel alan)
 SUPER + SHIFT + S         Pencereyi scratchpad'e al
-4 parmak sağa / sola      Workspace değiştir
-4 parmak yukarı           Uygulama başlatıcı (wofi)
-4 parmak aşağı            Scratchpad aç/kapat (magic)
 SUPER + ←↑↓→              Odak değiştir
 SUPER + SHIFT + ←↑↓→      Pencereyi taşı
 SUPER + CTRL + ←↑↓→       Pencereyi yeniden boyutlandır

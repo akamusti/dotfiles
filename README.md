@@ -171,16 +171,6 @@ SUPER = Win tuşu. Aynı liste oturum içinde **SUPER + K** ile de açılır
 | SUPER + 1..9, 0 | Workspace 1..10 |
 | SUPER + SHIFT + 1..9, 0 | Pencereyi workspace'e taşı |
 
-Touchpad hareketleri (ek bir tuşa basmadan):
-
-| Hareket | İş |
-|---|---|
-| 4 parmak sağa / sola | Çalışma alanları arasında animasyonlu geçiş |
-| 4 parmak yukarı | Uygulama başlatıcıyı aç (wofi) |
-| 4 parmak aşağı | Scratchpad'i aç/kapat (`magic`, SUPER+S ile aynı) |
-
-Scratchpad'e pencere eklemek için SUPER+SHIFT+S kullanılır.
-
 ### Uygulamalar (SUPER + SHIFT)
 
 | Tuş | İş |
