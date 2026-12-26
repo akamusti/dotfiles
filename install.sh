@@ -15,14 +15,14 @@ for a in "$@"; do
 done
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-DIRS=(hypr DankMaterialShell wofi hokum starship foot kitty xdg-desktop-portal gtk-3.0 gtk-4.0 uwsm)
+DIRS=(hypr DankMaterialShell wofi hokum starship foot kitty xdg-desktop-portal gtk-3.0 gtk-4.0)
 STAMP="$(date +%F-%H%M%S)"
 BACKUP="$HOME/.config-backup/$STAMP"
 
 run() { if [ "$DRY" = 1 ]; then echo "[dry-run] $*"; else echo "+ $*"; "$@"; fi; }
 
 # --- Paketler (Fedora) -------------------------------------------------------
-PKGS="hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
+PKGS="hyprland hyprpaper hyprlock hypridle flameshot jq python3 hyprpicker \
 xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
 dms wofi hokum hex foot \
 grim slurp cliphist wl-clipboard \

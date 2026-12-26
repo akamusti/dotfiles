@@ -63,10 +63,6 @@ hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("SDL_VIDEODRIVER", "wayland")
-hl.env("XCURSOR_THEME", "MacOS-Tahoe-Cursor")
-hl.env("XCURSOR_SIZE", "33")
-hl.env("HYPRCURSOR_THEME", "MacOS-Tahoe-Cursor")
-hl.env("HYPRCURSOR_SIZE", "33")
 hl.curve("myBezier", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
 hl.animation({
     leaf = "windows",
@@ -176,6 +172,14 @@ require("hyprland-gui")
 if package.searchpath("dms.cursor", package.path) then
     require("dms.cursor")
 end
+
+-- Cursor manager is initialized separately from hl.env. Replay the saved
+-- DMS choice after startup/reload; also sync app settings and activation env.
+local function apply_saved_cursor()
+    hl.exec_cmd("python3 ~/.config/hypr/apply-cursor.py")
+end
+hl.on("hyprland.start", apply_saved_cursor)
+hl.on("config.reloaded", apply_saved_cursor)
 
 -- ses/parlaklik OSD + medya + eksik tuslar (tek kopya)
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("~/.config/hypr/vol-osd.sh mute"), {

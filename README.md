@@ -252,13 +252,12 @@ surface `#1e1e2e`, surfaceVariant `#313244`, secondary `#89b4fa`...).
 DMS bu temadan GTK/Qt/Firefox renklerini de matugen şablonlarıyla üretir.
 Tema dosyası `~/.config/DankMaterialShell/themes/mocha.json` olarak kurulur.
 
-İmleç: DMS ayarlarındaki `cursorSettings` (`MacOS-Tahoe-Cursor`, 33)
-kaynak gerçek. Hyprland/lua/conf env'leri, GTK ayarları ve
-`uwsm/env.d/90-cursor.env` aynı temayı Hyprland **açılmadan önce**
-belirler — yoksa compositor açılışta varsayılan (mor) imleçle
-başlıyor, DMS'in sonradan ürettiği env compositor imlecini
-düzeltmiyor. Temayı değiştirirsen DMS ayarından değiştir, sonra
-`uwsm/env.d/90-cursor.env` + config env'lerini de hizala.
+İmleç için tek kaynak DMS ayarlarındaki `cursorSettings` alanıdır.
+`hypr/apply-cursor.py`, Hyprland açıldığında ve config yenilendiğinde
+kaydedilmiş seçimi `hyprctl setcursor` ile uygular; GTK, Xresources ve
+D-Bus/systemd uygulama ortamını da aynı seçime eşitler. UWSM gerekmez.
+Ana config içinde sabit bir imleç teması zorlanmaz. Açık uygulamalardan
+eski imleci önbelleğe alanları bir kez kapatıp açmak gerekebilir.
 
 İmleç teması deposu (isteğe bağlı): [akamusti/MacOS-TahoeX-Cursor](https://github.com/akamusti/MacOS-TahoeX-Cursor)
 — macOS Tahoe esinli Xcursor teması. İsteyen kurup DMS ayarından
@@ -271,8 +270,7 @@ git clone https://github.com/akamusti/MacOS-TahoeX-Cursor ~/.icons/MacOS-TahoeX-
 ```
 
 Varsayılan kurulum yukarıdaki gibi `MacOS-Tahoe-Cursor` (33) kullanır;
-TahoeX'i seçersen `uwsm/env.d/90-cursor.env` ve config env'lerindeki
-tema adını da aynı şekilde değiştir.
+TahoeX'i seçersen DMS seçimi bir sonraki açılışta da uygulanır.
 
 Ayar: [DankMaterialShell/settings.json](DankMaterialShell/settings.json)
 (canlıdaki config'ten alındı, şu değişikliklerle: hava durumu ve
