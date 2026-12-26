@@ -171,6 +171,9 @@ SUPER = Win tuşu. Aynı liste oturum içinde **SUPER + K** ile de açılır
 | SUPER + 1..9, 0 | Workspace 1..10 |
 | SUPER + SHIFT + 1..9, 0 | Pencereyi workspace'e taşı |
 
+Masaüstü değiştirildiğinde açık scratchpad otomatik gizlenir; içindeki
+uygulamalar çalışmaya devam eder. SUPER+S ile tekrar açılabilir.
+
 ### Uygulamalar (SUPER + SHIFT)
 
 | Tuş | İş |

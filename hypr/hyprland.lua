@@ -1,6 +1,10 @@
 local var_mainMod = "SUPER"
 
 hl.config({
+    binds = {
+        -- Scratchpad must not cover the workspace the user switches to.
+        hide_special_on_workspace_change = true,
+    },
     cursor = {
         no_hardware_cursors = true,
     },
