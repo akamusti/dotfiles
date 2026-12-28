@@ -1,3 +1,5 @@
+> **Bu proje Tangled'a taşındı:** [akamusti.tngl.sh/dotfiles](https://tangled.org/akamusti.tngl.sh/dotfiles). Güncel sürüm ve geliştirme için bu adresi kullanın.
+
 # Musti'nin Hyprland dotfiles
 
 Fedora + Hyprland + **foot** (ana terminal) + Catppuccin Mocha. KDE yanında
@@ -9,7 +11,7 @@ Tüm yollar `~` ile yazıldı, kullanıcı adından bağımsız.
 ## Kurulum
 
 ```bash
-git clone https://github.com/akamusti/dotfiles ~/dotfiles
+git clone https://tangled.org/akamusti.tngl.sh/dotfiles ~/dotfiles
 cd ~/dotfiles
 ./install.sh            # paketler + configler + yedek + starship + dnf drop-in
 ./install.sh --dry-run  # sadece ne yapacağını göster
