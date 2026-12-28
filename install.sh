@@ -15,7 +15,7 @@ for a in "$@"; do
 done
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-DIRS=(hypr DankMaterialShell rofi hokum starship foot kitty xdg-desktop-portal gtk-3.0 gtk-4.0)
+DIRS=(hypr DankMaterialShell rofi hokum starship foot kitty btop xdg-desktop-portal gtk-3.0 gtk-4.0)
 STAMP="$(date +%F-%H%M%S)"
 BACKUP="$HOME/.config-backup/$STAMP"
 

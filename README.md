@@ -51,7 +51,7 @@ sudo dnf install hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   pavucontrol htop btop upower rfkill \
   qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts dolphin dolphin-plugins
 cp -r ~/dotfiles/hypr ~/dotfiles/DankMaterialShell ~/dotfiles/rofi ~/dotfiles/foot ~/dotfiles/hokum \
-  ~/dotfiles/starship ~/dotfiles/xdg-desktop-portal \
+  ~/dotfiles/starship ~/dotfiles/btop ~/dotfiles/xdg-desktop-portal \
   ~/dotfiles/gtk-3.0 ~/dotfiles/gtk-4.0 ~/.config/
 cp ~/dotfiles/foot/xdg-terminals.list ~/.config/
 xdg-mime default org.kde.dolphin.desktop inode/directory application/x-directory
@@ -118,7 +118,7 @@ sudo rm -f /etc/dnf/dnf.conf.d/40-musti.conf
 ```bash
 mkdir -p ~/.config-bak
 mv ~/.config/hypr ~/.config/DankMaterialShell ~/.config/rofi ~/.config/foot ~/.config/kitty ~/.config/hokum \
-  ~/.config/starship ~/.config/xdg-desktop-portal \
+  ~/.config/starship ~/.config/btop ~/.config/xdg-desktop-portal \
   ~/.config/gtk-3.0 ~/.config/gtk-4.0 ~/.config-bak/
 # .bashrc'den eval "$(starship init bash)" satırını da çıkar.
 # ~/.config-backup/ altındaki kurulum öncesi yedekler durur.
@@ -187,6 +187,9 @@ Görseller yerelde tutulur; depoya dahil edilmez.
 | SUPER + SHIFT + E | Dolphin dosya yöneticisi |
 | SUPER + SHIFT + C | Hesap makinesi |
 | SUPER + SHIFT + Escape | Sistem izleme (foot içinde btop, yoksa htop) |
+
+Btop süreçleri ağaç görünümünde açar (`btop/btop.conf`, `proc_tree = true`);
+alt süreçler bağlı oldukları uygulamanın altında görünür.
 
 Fallback zincirleri [hypr/launch.sh](hypr/launch.sh) içinde tek yerden
 yönetilir: uygulama yoksa OSD bildirimi verir.
@@ -381,6 +384,7 @@ hypr/            Hyprland: conf + lua (senkron), hypridle, hyprlock,
                  hyprpaper, OSD scriptleri, launch/keybinds/reload scriptleri
 foot/            Ana terminal config'i + xdg-terminals.list
 kitty/           İkinci terminal config'i (ayrı kurmak istersen)
+btop/            Sistem izleme: süreç ağacı görünümü
 DankMaterialShell/  Bar (DMS/quickshell): settings.json
 hokum/                  Bildirimler: config.kdl + themes/mocha.kdl
 Dolphin           KDE dosya yöneticisi (sistem paketi)
