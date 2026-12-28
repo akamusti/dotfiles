@@ -2,7 +2,7 @@
 # Destructive session actions always require an explicit second selection.
 set -euo pipefail
 ROFI_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-menu=(rofi -config "$ROFI_DIR/config.rasi" -theme "$ROFI_DIR/themes/menu.rasi" -dmenu -i -no-custom)
+menu=(rofi -x11 -normal-window -steal-focus -config "$ROFI_DIR/config.rasi" -theme "$ROFI_DIR/themes/menu.rasi" -dmenu -i -no-custom)
 if ! selection=$(printf '%s\n' 'Kilitle' 'Uyku' 'Hazırda beklet' 'Oturumu kapat' 'Yeniden başlat' 'Bilgisayarı kapat' |
     "${menu[@]}" -p 'Güç' -theme-str 'entry { placeholder: "Bir işlem seç…"; }'); then
     exit 0

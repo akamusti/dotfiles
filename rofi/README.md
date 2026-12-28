@@ -2,7 +2,9 @@
 
 Orman yeşili, krem ve bal tonlarıyla adi1090x Type 6 / Style 1 yerleşiminden
 uyarlanmış, solda kişisel görsel ve sağda arama listesi olan Rofi teması.
-Rofi 2.0+ ile Wayland üzerinde kullanılır.
+Rofi 2.0+ kullanılır. Hyprland oturumu Wayland’dır; Rofi, Flameshot ile
+odak çakışmaması için Xwayland üzerinde normal ve yüzen pencere olarak açılır.
+Bu pencere kuralları `hypr/hyprland.lua` ve `.conf` içinde bulunur.
 
 ## Kendi görselini koy
 
@@ -69,12 +71,17 @@ Başlatıcı başlık ve alt yazı olmadan, 700×360 piksel olarak ortalanır. B
 
 ## Bağımlılıklar
 
-`rofi` (2.0+), `python3`, `cliphist`, `wl-clipboard`, `foot`, `hyprlock`,
+`rofi` (2.0+), Xwayland, `python3`, `cliphist`, `wl-clipboard`, `foot`, `hyprlock`,
 `libnotify`, JetBrains Mono. Kısayol listesini okumak için mevcut DMS
 kurulumu kullanılır; menünün kendisini Rofi çizer.
 
-Fedora 44'te ana `rofi` paketi Wayland destekler. Eski dağıtım sürümlerinde
-kurulu Rofi'nin Wayland desteğini ayrıca kontrol et.
+Arama; uygulama adı, genel adı ve anahtar kelimeleri eşleştirir. Başlatma
+komutlarındaki ortak sarmalayıcılar (`env DESKTOPINTEGRATION=1` gibi)
+arama sonuçlarını kirletmez. `sort: true` ile en iyi eşleşme ilk sıraya gelir.
+
+Rofi açıkken Print ile Flameshot kullanılabilir. Rofi ve Flameshot yalnız
+yüzen pencereler olarak açılır; masaüstü döşemesine katılmaz. Rofi’nin kendi
+penceresini doğrudan PNG olarak almak için Alt+S de kullanılabilir.
 
 ## Kaynaklar ve lisans
 

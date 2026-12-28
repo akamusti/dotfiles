@@ -5,12 +5,13 @@ configuration {
     show-icons: true;
     icon-theme: "breeze-dark";
     drun-display-format: "{name}";
-    drun-match-fields: "name,generic,exec,keywords";
+    drun-match-fields: "name,generic,keywords";
     display-drun: "Uygulama";
     display-run: "Komut";
     display-filebrowser: "Dosya";
     display-clipboard: "Pano";
     matching: "fuzzy";
+    sort: true;
     sorting-method: "fzf";
     case-sensitive: false;
     cycle: true;

@@ -27,4 +27,6 @@ if [ -f "$ROFI_DIR/images/portrait.jpg" ]; then
 elif [ -f "$ROFI_DIR/images/portrait.png" ]; then
     args+=(-theme-str "art { background-image: url(\"$ROFI_DIR/images/portrait.png\", height); children: []; }")
 fi
-exec rofi "${args[@]}"
+# Use a managed floating window: screenshot tools can take focus without
+# fighting a Wayland layer-shell exclusive keyboard grab.
+exec rofi -x11 -normal-window -steal-focus "${args[@]}"

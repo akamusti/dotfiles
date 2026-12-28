@@ -211,7 +211,9 @@ Araç [hypr/screenshot.sh](hypr/screenshot.sh): bölge/pencere `flameshot gui`,
 tam ekran `flameshot full`. Pencere geometrisi `hyprctl activewindow` + `jq`
 ile alınır. grim/slurp paketleri flameshot'ın Wayland arka ucunun
 bağımlılığı olarak kalıyor; swappy ve hyprshot kaldırıldı. Flameshot'ın
-kendi ayarı `~/.config/flameshot/` altındadır, repo ezmez.
+kendi ayarı `~/.config/flameshot/` altındadır, repo ezmez. Rofi ve Flameshot
+yüzen pencere kurallarıyla masaüstü düzenini bölmez; Rofi ekran yakalama
+sırasında odağı Flameshot’a bırakabilir.
 
 ### Laptop Fn tuşları (F1..F12)
 

@@ -14,5 +14,5 @@ for category, binds in obj.get("binds", {}).items():
         key=item.get("key", "")
         description=item.get("desc") or item.get("action", "")
         print(f"{key:28} {description}".replace("\x00", " ").replace("\n", " "))
-' | rofi -config "$ROFI_DIR/config.rasi" -theme "$ROFI_DIR/themes/menu.rasi" -dmenu -i \
+' | rofi -x11 -normal-window -steal-focus -config "$ROFI_DIR/config.rasi" -theme "$ROFI_DIR/themes/menu.rasi" -dmenu -i \
     -p 'Kısayollar' -theme-str 'window { width: 1000px; height: 620px; } listview { lines: 12; } entry { placeholder: "Tuş veya işlem ara…"; }' >/dev/null || true

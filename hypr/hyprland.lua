@@ -297,3 +297,30 @@ hl.window_rule({
     float = true,
     pin = true,
 })
+
+-- Screenshot-compatible launchers: managed floating Rofi, no exclusive layer grab.
+hl.window_rule({
+    name = "rofi-floating",
+    match = { class = "^(Rofi|rofi)$" },
+    float = true,
+    center = true,
+    border_size = 0,
+    rounding = 16,
+    opacity = "1.0 override 1.0 override",
+    no_anim = true,
+    no_blur = true,
+})
+-- Flameshot's capture must never enter the tiling layout or steal fullscreen.
+-- Keep the client-requested size so capture geometry follows the selected screen.
+hl.window_rule({
+    name = "flameshot-floating",
+    match = { class = "^(flameshot|org[.]flameshot[.]Flameshot)$" },
+    float = true,
+    center = true,
+    fullscreen_state = "0 0",
+    border_size = 0,
+    rounding = 0,
+    opacity = "1.0 override 1.0 override",
+    no_anim = true,
+    no_blur = true,
+})
