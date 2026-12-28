@@ -20,7 +20,7 @@ cd ~/dotfiles
 
 1. Fedora COPR'dan (`lionheartp/Hyprland`) Hyprland ve paketleri kurar:
    `hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker foot
-   dms wofi hokum grim slurp cliphist wl-clipboard playerctl
+   dms hokum grim slurp cliphist wl-clipboard playerctl
    brightnessctl wireplumber pavucontrol htop btop dolphin ...`
    (starship Fedora'da olmadığından resmi binary'si `~/.local/bin`'e kurulur.)
 2. Varsa mevcut `~/.config/<uygulama>` klasörlerini
@@ -42,18 +42,18 @@ Manuel kurulumu tercih edenler için (install.sh'siz):
 sudo dnf copr enable lionheartp/Hyprland
 sudo dnf install hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  dms wofi hokum foot \
+  dms hokum foot \
   grim slurp cliphist wl-clipboard \
   playerctl brightnessctl libnotify wireplumber \
   network-manager-applet nm-connection-editor blueman bluez \
   pavucontrol htop btop upower rfkill \
   qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts dolphin dolphin-plugins
 cp -r ~/dotfiles/hypr ~/dotfiles/DankMaterialShell ~/dotfiles/foot ~/dotfiles/hokum \
-  ~/dotfiles/wofi ~/dotfiles/starship ~/dotfiles/xdg-desktop-portal \
+  ~/dotfiles/starship ~/dotfiles/xdg-desktop-portal \
   ~/dotfiles/gtk-3.0 ~/dotfiles/gtk-4.0 ~/.config/
 cp ~/dotfiles/foot/xdg-terminals.list ~/.config/
 xdg-mime default org.kde.dolphin.desktop inode/directory application/x-directory
-chmod +x ~/.config/hypr/*.sh ~/.config/wofi/powermenu.sh
+chmod +x ~/.config/hypr/*.sh
 echo 'eval "$(starship init bash)"' >> ~/.bashrc
 # starship Fedora reposunda yok; binary: curl -fLo /tmp/starship.tar.gz https://github.com/starship/starship/releases/latest/download/starship-$(uname -m)-unknown-linux-gnu.tar.gz && tar -xzf /tmp/starship.tar.gz -C ~/.local/bin starship
 sudo install -Dm644 ~/dotfiles/dnf/40-musti.conf /etc/dnf/dnf.conf.d/40-musti.conf
@@ -99,7 +99,7 @@ sudo systemctl enable --now bluetooth
 ```bash
 sudo dnf remove hyprland hyprpaper hyprlock hypridle flameshot jq hyprpicker \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  dms wofi hokum foot \
+  dms hokum foot \
   grim slurp cliphist wl-clipboard \
   playerctl brightnessctl \
   network-manager-applet nm-connection-editor blueman \
@@ -116,7 +116,7 @@ sudo rm -f /etc/dnf/dnf.conf.d/40-musti.conf
 ```bash
 mkdir -p ~/.config-bak
 mv ~/.config/hypr ~/.config/DankMaterialShell ~/.config/foot ~/.config/kitty ~/.config/hokum \
-  ~/.config/wofi ~/.config/starship ~/.config/xdg-desktop-portal \
+  ~/.config/starship ~/.config/xdg-desktop-portal \
   ~/.config/gtk-3.0 ~/.config/gtk-4.0 ~/.config-bak/
 # .bashrc'den eval "$(starship init bash)" satırını da çıkar.
 # ~/.config-backup/ altındaki kurulum öncesi yedekler durur.
@@ -128,7 +128,7 @@ mv ~/.config/hypr ~/.config/DankMaterialShell ~/.config/foot ~/.config/kitty ~/.
 
 ## Kısayollar
 
-SUPER = Win tuşu. Aynı liste oturum içinde **SUPER + K** ile de açılır
+SUPER = Win tuşu. Etkin Hyprland kısayolları DMS içinde **SUPER + K** ile açılır
 ([hypr/keybinds.sh](hypr/keybinds.sh)).
 
 ### Düzlem mantığı
@@ -146,16 +146,16 @@ SUPER = Win tuşu. Aynı liste oturum içinde **SUPER + K** ile de açılır
 |---|---|
 | SUPER + Return / T, ALT + Return | Terminal (**foot**) |
 | SUPER + CTRL + Return | İkinci terminal (kitty, kuruluysa) |
-| SUPER + D / Space | Uygulama başlatıcı (wofi) |
+| SUPER + D / Space | Uygulama başlatıcı (DMS Spotlight) |
 | ALT + Space | **Hex dikte başlat/durdur** (`hex dictation toggle`, `hex.service` login'de çalışır) |
-| SUPER + K | Kısayol sayfası (bu liste) |
+| SUPER + K | DMS kısayol ekranı (etkin Hyprland tuşları) |
 | SUPER + Q, ALT + Q | Pencereyi kapat |
-| SUPER + X | Güç menüsü (wofi: kilit/çıkış/uyku/hibernate/yeniden başlat/kapat) |
+| SUPER + X | Güç menüsü (DMS) |
 | SUPER + SHIFT + M | Oturumu kapat (Hyprland'den çıkış) |
 | SUPER + L | Ekran kilidi (hyprlock) |
 | SUPER + N | Hokum penceresi (bildirimler + ses + Bluetooth) |
 | SUPER + SHIFT + R | Hyprland + hyprpaper'ı yenile (DMS ve hokum config'i canlı uygular) |
-| SUPER + SHIFT + V | Pano geçmişi (cliphist + wofi) |
+| SUPER + SHIFT + V | Pano geçmişi (DMS) |
 | SUPER + F | Tam ekran |
 | SUPER + SHIFT + F | Maksimize (tile düzeninde büyüt) |
 | SUPER + V | Yüzer/gezer pencere |
@@ -246,7 +246,7 @@ uygulama penceresi açan tıklama yok.
 | Pano düğmesi | Pano geçmişi popup'ı |
 | Güncelleme düğmesi (systemUpdate) | Sistem güncellemelerini sayar; popup'tan güncelleme kontrolü ve "Tümünü Güncelle" işlemi |
 | Güç düğmesi (powerMenuButton) | Güç menüsü popup'ı |
-| Başlatıcı düğmesi | DMS başlatıcı (SUPER+D hâlâ wofi) |
+| Başlatıcı düğmesi | DMS başlatıcı (SUPER+D / Space) |
 | Workspace'ler / odak penceresi | Sol tarafta, tıklanabilir |
 
 Renk teması: `custom` tema, [DankMaterialShell/themes/mocha.json](DankMaterialShell/themes/mocha.json)
@@ -323,7 +323,7 @@ edilmezler.
 ## Tema
 
 Her şey **Catppuccin Mocha**, tek palet: `foot.ini`, `kitty/theme.conf`,
-DMS (quickshell, cornerRadius 12), wofi, hokum (Mocha teması), hyprlock, hypridle (renk yok), starship,
+DMS (quickshell, cornerRadius 12), hokum (Mocha teması), hyprlock, hypridle (renk yok), starship,
 hyprland sınırları (aktif: mor→mavi degrade, pasif: `#313244`).
 
 | Rol | Hex |

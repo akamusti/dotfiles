@@ -15,7 +15,7 @@ for a in "$@"; do
 done
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-DIRS=(hypr DankMaterialShell wofi hokum starship foot kitty xdg-desktop-portal gtk-3.0 gtk-4.0)
+DIRS=(hypr DankMaterialShell hokum starship foot kitty xdg-desktop-portal gtk-3.0 gtk-4.0)
 STAMP="$(date +%F-%H%M%S)"
 BACKUP="$HOME/.config-backup/$STAMP"
 
@@ -24,7 +24,7 @@ run() { if [ "$DRY" = 1 ]; then echo "[dry-run] $*"; else echo "+ $*"; "$@"; fi;
 # --- Paketler (Fedora) -------------------------------------------------------
 PKGS="hyprland hyprpaper hyprlock hypridle flameshot jq python3 hyprpicker \
 xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-dms wofi hokum hex foot \
+dms hokum hex foot \
 grim slurp cliphist wl-clipboard \
 playerctl brightnessctl libnotify wireplumber \
 network-manager-applet nm-connection-editor blueman bluez \
@@ -92,7 +92,7 @@ run xdg-mime default org.kde.dolphin.desktop inode/directory application/x-direc
 run install -m644 "$REPO/foot/xdg-terminals.list" "$HOME/.config/xdg-terminals.list"
 
 # Calistirilabilir scriptler (repoda mode kaybolsa bile)
-if [ "$DRY" = 0 ]; then chmod +x "$HOME/.config/hypr/"*.sh "$HOME/.config/wofi/powermenu.sh"; fi
+if [ "$DRY" = 0 ]; then chmod +x "$HOME/.config/hypr/"*.sh; fi
 
 # starship -> bashrc (tek satir, tekrar eklemez; starship yoksa satiri ekleme, her shell hata verir)
 if ! command -v starship >/dev/null 2>&1 && [ "$DRY" = 0 ]; then
