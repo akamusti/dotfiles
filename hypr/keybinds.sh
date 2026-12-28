@@ -1,3 +1,3 @@
 #!/bin/bash
-# SUPER+K — DMS, etkin Hyprland kisayollarini aranabilir olarak gosterir.
-exec dms ipc call keybinds toggle hyprland
+# SUPER+K — etkin Hyprland kisayollarini Rofi icinde ara.
+exec "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/launcher.sh" keys

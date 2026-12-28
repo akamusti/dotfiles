@@ -1,0 +1,7 @@
+@import "golden-hour.rasi"
+window { width: 620px;
+    height: 450px; }
+mainbox { children: [ listbox ]; }
+listbox { children: [ inputbar, message, listview ]; }
+mode-switcher { enabled: false; }
+listview { lines: 6; }

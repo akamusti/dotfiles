@@ -1,0 +1,26 @@
+configuration {
+    modi: "drun,run,filebrowser,clipboard";
+    font: "JetBrains Mono 11";
+    terminal: "foot";
+    show-icons: true;
+    icon-theme: "breeze-dark";
+    drun-display-format: "{name}";
+    drun-match-fields: "name,generic,exec,keywords";
+    display-drun: "Uygulama";
+    display-run: "Komut";
+    display-filebrowser: "Dosya";
+    display-clipboard: "Pano";
+    matching: "fuzzy";
+    sorting-method: "fzf";
+    case-sensitive: false;
+    cycle: true;
+    scroll-method: 0;
+    click-to-exit: true;
+    kb-mode-next: "Control+Tab,Alt+Right";
+    kb-mode-previous: "Control+ISO_Left_Tab,Alt+Left";
+    filebrowser {
+        directories-first: true;
+        show-hidden: false;
+    }
+}
+@theme "themes/golden-hour"

@@ -1,0 +1,14 @@
+/* Forest, cream and honey — palette matched to the local artwork. */
+* {
+    background: #19241f;
+    panel: #141e19;
+    surface: #26382e;
+    outline: #3b5143;
+    foreground: #f0e9da;
+    secondary: #bbcabd;
+    muted: #7e9382;
+    accent: #b7ceb5;
+    on-accent: #16251b;
+    gold: #e7bd7f;
+    urgent: #e79b8e;
+}

@@ -1,0 +1,128 @@
+/* Golden Hour — forest, cream and honey, based on adi1090x Type 6 / Style 1.
+ * Layout adaptation distributed under GPL-3.0; see ../licenses/.
+ * Personal artwork is optional and loaded by launcher.sh, never by this file.
+ */
+@import "colors.rasi"
+* {
+    font: "JetBrains Mono 10";
+    background-color: transparent;
+    text-color: @foreground;
+    border-color: @outline;
+}
+window {
+    location: center;
+    anchor: center;
+    fullscreen: false;
+    width: 700px;
+    height: 360px;
+    border: 1px;
+    border-radius: 16px;
+    background-color: @background;
+}
+mainbox {
+    orientation: horizontal;
+    children: [ imagebox, listbox ];
+    spacing: 0px;
+}
+imagebox {
+    expand: false;
+    orientation: vertical;
+    children: [ art ];
+    width: 225px;
+    padding: 14px;
+    spacing: 12px;
+    background-color: @panel;
+}
+art {
+    expand: true;
+    border-radius: 16px;
+    background-color: @surface;
+    background-image: linear-gradient(to bottom, #2b3932, #18231e);
+    orientation: vertical;
+    children: [ dummy, textbox-paw, dummy-bottom ];
+}
+dummy, dummy-bottom { expand: true; }
+textbox-paw {
+    content: "ᵔᴥᵔ";
+    font: "JetBrains Mono Bold 40";
+    text-color: @accent;
+    horizontal-align: 0.5;
+    expand: false;
+}
+listbox {
+    expand: true;
+    orientation: vertical;
+    children: [ inputbar, mode-switcher, message, listview ];
+    padding: 14px;
+    spacing: 10px;
+}
+inputbar {
+    expand: false;
+    children: [ icon-search, entry ];
+    padding: 12px 14px;
+    spacing: 12px;
+    border: 1px;
+    border-radius: 12px;
+    border-color: @outline;
+    background-color: @panel;
+}
+icon-search {
+    filename: "system-search";
+    size: 20px;
+    expand: false;
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+}
+entry {
+    vertical-align: 0.5;
+    font: "JetBrains Mono 11";
+    placeholder: "Neyi arıyoruz?";
+    placeholder-color: @muted;
+    cursor: text;
+}
+mode-switcher { spacing: 8px; }
+button {
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+    padding: 6px 2px;
+    border-radius: 9px;
+    font: "JetBrains Mono 8";
+    text-color: @secondary;
+    background-color: transparent;
+    cursor: pointer;
+}
+button selected { background-color: @surface;
+    text-color: @accent; }
+listview {
+    columns: 1;
+    lines: 5;
+    fixed-height: true;
+    dynamic: true;
+    spacing: 4px;
+    scrollbar: false;
+    cycle: true;
+}
+element {
+    padding: 8px 10px;
+    spacing: 10px;
+    border-radius: 11px;
+    cursor: pointer;
+}
+element normal.normal, element alternate.normal { background-color: transparent;
+    text-color: @foreground; }
+element selected.normal, element selected.active { background-color: @accent;
+    text-color: @on-accent; }
+element normal.active, element alternate.active { text-color: @gold; }
+element normal.urgent, element alternate.urgent { text-color: @urgent; }
+element selected.urgent { background-color: @urgent;
+    text-color: @on-accent; }
+element-icon { size: 22px;
+    background-color: transparent; }
+element-text { vertical-align: 0.5;
+    text-color: inherit;
+    highlight: bold; }
+message { padding: 0px; }
+textbox { text-color: @secondary;
+    font: "JetBrains Mono 10"; }
+error-message { padding: 20px;
+    background-color: @background; }

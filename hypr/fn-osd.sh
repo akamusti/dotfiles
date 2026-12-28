@@ -125,7 +125,7 @@ case "$1" in
     else note 9997 "Dosya yöneticisi yok"; fi ;;
   browser) sh "$(dirname "$0")/launch.sh" browser ;;
   mail) if command -v thunderbird >/dev/null; then thunderbird & else xdg-open "mailto:" >/dev/null 2>&1 & fi ;;
-  search) dms ipc call spotlight toggle ;;
+  search) ~/.config/rofi/launcher.sh apps ;;
 
   # ---- Bas-konus PTT (sessiz, bildirimsiz: basili tutarken cagrilir) ----
   ptt-on) wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 ;;
@@ -135,7 +135,7 @@ case "$1" in
   lock) hyprlock & ;;
   sleep) hyprlock & sleep 1; systemctl suspend ;;
   hibernate) hyprlock & sleep 1; systemctl hibernate ;;
-  power) dms ipc call powermenu toggle ;;
+  power) ~/.config/rofi/launcher.sh power ;;
 
   # ---- Guc profili dongusu (Waybar pil tiklamasi) ----
   power-profile)
