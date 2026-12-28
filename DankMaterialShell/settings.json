@@ -37,7 +37,6 @@
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [
-        "launcherButton",
         {
           "id": "workspaceSwitcher",
           "enabled": true,
