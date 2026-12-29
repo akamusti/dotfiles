@@ -12,11 +12,12 @@ fi
 case "${1:-apps}" in
     power) exec "$ROFI_DIR/scripts/power.sh" ;;
     keys) exec "$ROFI_DIR/scripts/keybinds.sh" ;;
+    phone) exec "$ROFI_DIR/scripts/phone.sh" ;;
     apps) mode=drun ;;
     run) mode=run ;;
     files) mode=filebrowser ;;
     clipboard) mode=clipboard ;;
-    *) printf 'Kullanım: %s {apps|run|files|clipboard|power|keys}\n' "$0" >&2; exit 2 ;;
+    *) printf 'Kullanım: %s {apps|run|files|clipboard|power|keys|phone}\n' "$0" >&2; exit 2 ;;
 esac
 
 args=(-config "$ROFI_DIR/config.rasi" -show "$mode"

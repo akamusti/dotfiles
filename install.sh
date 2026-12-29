@@ -27,7 +27,7 @@ xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
 dms rofi hokum hex foot \
 grim slurp cliphist wl-clipboard \
 playerctl brightnessctl libnotify wireplumber \
-network-manager-applet nm-connection-editor blueman bluez \
+network-manager-applet nm-connection-editor blueman bluez kde-connect kdialog \
 pavucontrol htop btop upower rfkill \
 qt6-qtwayland jetbrains-mono-fonts fontawesome-fonts dolphin dolphin-plugins kf6-kwallet"
 OPTIONAL="Burada olmayanlar sorun degil (ilgili tus OSd bildirimi verir): kitty gnome-calculator guvcview thunderbird wdisplays"

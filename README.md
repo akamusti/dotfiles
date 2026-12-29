@@ -218,7 +218,30 @@ yönetilir: uygulama yoksa OSD bildirimi verir.
 | SUPER + CTRL + A | Ses denetimi (pavucontrol) |
 | SUPER + CTRL + N | Wi-Fi bağlantı düzenleyici |
 | SUPER + CTRL + B | Bluetooth yöneticisi (blueman) |
+| SUPER + CTRL + P | Telefon menüsü (KDE Connect) |
 | SUPER + CTRL + ALT + C | Renk seçici (hyprpicker, panoya kopyalar) |
+
+### Telefon: KDE Connect
+
+`SUPER+CTRL+P` Rofi telefon menüsünü açar. Eşleşmiş ve erişilebilir cihaz
+tekse doğrudan işlemler gösterilir; birden fazlaysa önce cihaz seçilir.
+Dosya gönderme, panodaki metni/linki gönderme, telefonu çaldırma,
+cihazları yenileme ve eşleştirme ayarları menüde bulunur.
+Pano yalnızca ilgili menü işlemi seçilince okunup gönderilir.
+Hyprland başlangıcında `kdeconnect-indicator` DMS tepsisine eklenir;
+arka plan servisi D-Bus üzerinden etkinleşir.
+
+İlk bağlantıda iki cihazı aynı yerel ağa bağla, telefonda KDE Connect'i
+aç ve bilgisayardaki KDE Connect ayarlarından eşleştir.
+iPhone'da Ayarlar → KDE Connect → Yerel Ağ izni açık olmalı.
+iOS arka plan bağlantısını sınırlar; aktarım sırasında uygulamayı ön planda
+tutmak gerekebilir. Android'deki bildirim/SMS özelliklerinin tamamı iOS'ta
+yoktur. Bkz. [KDE Connect iOS sınırlamaları](https://userbase.kde.org/KDEConnect#iOS).
+
+Güvenlik duvarı bağlantıyı engelliyorsa önce `firewall-cmd --get-active-zones`
+ile bölgeyi kontrol et. Yalnızca güvendiğin yerel ağın bölgesinde
+`kdeconnect` servisine izin ver; kurulum script'i ağ izinlerini değiştirmez.
+Eşleşme anahtarları ve kişisel cihaz ayarları repoya alınmaz.
 
 ### Ekran görüntüsü
 
