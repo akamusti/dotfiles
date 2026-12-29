@@ -8,6 +8,23 @@ Super+Shift = uygulamalar, Super+Ctrl = paneller) bu repoya uyarlandı.
 
 Tüm yollar `~` ile yazıldı, kullanıcı adından bağımsız.
 
+## GitHub ve Tangled yedeği
+
+GitHub ana depodur; Tangled aynı geçmişi tutan yedektir. Yerel `origin`
+GitHub'dan okur, push sırasında iki depoya da gönderir. Bu ayar `.git/config`
+içinde tutulduğu için yeni klonlara otomatik gelmez. Yeni klonda kurmak için:
+
+```bash
+git remote set-url origin git@github.com:akamusti/dotfiles.git
+git config --replace-all remote.origin.pushurl git@github.com:akamusti/dotfiles.git
+git config --add remote.origin.pushurl git@tangled.org:akamusti.tngl.sh/dotfiles
+git remote -v
+```
+
+Sonrasında `git push origin main` iki depoyu da günceller; her iki hedefin
+sonucunu kontrol et. SSH erişimi iki servis için de kurulmuş olmalıdır.
+Codex oturumları için bu düzen [AGENTS.md](AGENTS.md) içinde de kayıtlıdır.
+
 ## Kurulum
 
 ```bash
