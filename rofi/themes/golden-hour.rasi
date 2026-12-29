@@ -1,4 +1,4 @@
-/* Golden Hour — forest, cream and honey, based on adi1090x Type 6 / Style 1.
+/* Golden Hour layout with Catppuccin Mocha, based on adi1090x Type 6 / Style 1.
  * Layout adaptation distributed under GPL-3.0; see ../licenses/.
  * Personal artwork is optional and loaded by launcher.sh, never by this file.
  */
@@ -37,7 +37,7 @@ art {
     expand: true;
     border-radius: 16px;
     background-color: @surface;
-    background-image: linear-gradient(to bottom, #2b3932, #18231e);
+    background-image: linear-gradient(to bottom, #313244, #181825);
     orientation: vertical;
     children: [ dummy, textbox-paw, dummy-bottom ];
 }

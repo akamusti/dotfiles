@@ -61,7 +61,7 @@ Güç menüsü, kilitleme dışındaki işlemler için ikinci bir onay ister.
 
 ## Özelleştir
 
-- `themes/colors.rasi`: arka plan, yazı, adaçayı yeşili seçim ve altın vurgular.
+- `themes/colors.rasi`: Catppuccin Mocha paleti; lila seçim ve sarı vurgular.
 - `themes/golden-hour.rasi`: boyut, boşluk, köşeler, font ve görsel paneli.
 - `themes/menu.rasi`: güç menüsü ve kısayol listesinin sade düzeni.
 - `config.rasi`: arama yöntemi, terminal, ikon teması ve bölüm adları.

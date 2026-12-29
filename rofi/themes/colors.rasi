@@ -1,14 +1,14 @@
-/* Forest, cream and honey — palette matched to the local artwork. */
+/* Catppuccin Mocha, with mauve selection. */
 * {
-    background: #19241f;
-    panel: #141e19;
-    surface: #26382e;
-    outline: #3b5143;
-    foreground: #f0e9da;
-    secondary: #bbcabd;
-    muted: #7e9382;
-    accent: #b7ceb5;
-    on-accent: #16251b;
-    gold: #e7bd7f;
-    urgent: #e79b8e;
+    background: #1e1e2e;
+    panel: #181825;
+    surface: #313244;
+    outline: #45475a;
+    foreground: #cdd6f4;
+    secondary: #bac2de;
+    muted: #7f849c;
+    accent: #cba6f7;
+    on-accent: #11111b;
+    gold: #f9e2af;
+    urgent: #f38ba8;
 }
