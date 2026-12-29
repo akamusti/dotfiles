@@ -1,21 +1,22 @@
-# Depo ve push düzeni
+# Repository and push workflow
 
-Bu talimatlar bu deponun tamamı için geçerlidir.
+These instructions apply to the entire repository.
 
-- Ana depo GitHub'dır: `git@github.com:akamusti/dotfiles.git`.
-- Tangled yedektir: `git@tangled.org:akamusti.tngl.sh/dotfiles`.
-- Ana dal `main`'dir. `origin` GitHub'dan fetch yapar.
-- Kullanıcı push istediğinde değişiklikleri hem GitHub'a hem Tangled'a
-  gönder. Yalnızca GitHub'a gönderilmiş olması işi tamamlamaz.
-- Push öncesinde `git remote -v` ve `git remote get-url --push --all origin`
-  ile hedefleri kontrol et. Bu yerel kopyada `origin` iki push URL'si
-  içerir; `git push origin main` ikisini de günceller.
-- Git remote ayarları klonlama ile taşınmaz. Yeni klonda çift push ayarı
-  yoksa README'deki "GitHub ve Tangled yedeği" bölümünü uygula.
-  Mevcut farklı remote ayarlarını değiştirmeden önce incele.
-- Her iki push sonucunu ayrı kontrol et. Biri başarısızsa bunu bildir;
-  iki depoya da gönderildiğini söyleme. Geçmişi zorla ezme; uzak depoda
-  farklı commit'ler varsa önce incele.
+- GitHub is the primary repository: `git@github.com:akamusti/dotfiles.git`.
+- Tangled is the backup: `git@tangled.org:akamusti.tngl.sh/dotfiles`.
+- The main branch is `main`. `origin` fetches from GitHub.
+- When the user requests a push, send the changes to both GitHub and
+  Tangled. Pushing only to GitHub does not complete the request.
+- Before pushing, check the destinations with `git remote -v` and
+  `git remote get-url --push --all origin`. In this local checkout,
+  `origin` has two push URLs; `git push origin main` updates both.
+- Git remote configuration does not carry over to new clones. If a new
+  clone lacks both push destinations, follow the README section titled
+  "GitHub ve Tangled yedeği". Inspect any existing remote configuration
+  before changing it.
+- Check the result of each push separately. If either fails, report it;
+  do not claim both repositories were updated. Do not force-push over
+  remote history; inspect any divergent commits first.
 
-Bu dosya tek başına commit veya push yetkisi vermez; kullanıcının mevcut
-isteğinin kapsamına göre hareket et.
+This file alone does not authorize commits or pushes. Follow the scope
+of the user's current request.
