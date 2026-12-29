@@ -63,8 +63,28 @@
       "rightWidgets": [
         "systemTray",
         "clipboard",
-        "cpuUsage",
-        "memUsage",
+        {
+          "id": "sysmon",
+          "enabled": true,
+          "style": "ring",
+          "label": "icon",
+          "separator": "line",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            },
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
         "battery",
         "systemUpdate",
         {
@@ -254,13 +274,19 @@
       "id": "user",
       "enabled": true,
       "w": 5,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 0,
+      "page": 0
     },
     {
       "id": "settings",
       "enabled": true,
       "w": 1,
       "h": 1,
+      "col": 5,
+      "row": 0,
+      "page": 0,
       "small": true
     },
     {
@@ -268,6 +294,9 @@
       "enabled": true,
       "w": 1,
       "h": 1,
+      "col": 6,
+      "row": 0,
+      "page": 0,
       "small": true
     },
     {
@@ -275,6 +304,9 @@
       "enabled": true,
       "w": 1,
       "h": 1,
+      "col": 7,
+      "row": 0,
+      "page": 0,
       "small": true
     },
     {
@@ -282,6 +314,9 @@
       "enabled": true,
       "w": 4,
       "h": 1,
+      "col": 0,
+      "row": 1,
+      "page": 0,
       "small": true
     },
     {
@@ -289,84 +324,144 @@
       "enabled": true,
       "w": 4,
       "h": 1,
+      "col": 4,
+      "row": 1,
+      "page": 0,
       "small": true
     },
     {
       "id": "wifi",
       "enabled": true,
       "w": 4,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 2,
+      "page": 0
     },
     {
       "id": "bluetooth",
       "enabled": true,
       "w": 4,
-      "h": 1
+      "h": 1,
+      "col": 4,
+      "row": 2,
+      "page": 0
     },
     {
-      "id": "audioOutput",
+      "id": "screenshot",
       "enabled": true,
       "w": 4,
-      "h": 1
-    },
-    {
-      "id": "audioInput",
-      "enabled": true,
-      "w": 4,
-      "h": 1
-    },
-    {
-      "id": "darkMode",
-      "enabled": true,
-      "w": 2,
-      "h": 1
-    },
-    {
-      "id": "nightMode",
-      "enabled": true,
-      "w": 2,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 3,
+      "page": 0
     },
     {
       "id": "doNotDisturb",
       "enabled": true,
       "w": 2,
-      "h": 1
+      "h": 1,
+      "col": 4,
+      "row": 3,
+      "page": 0
     },
     {
       "id": "idleInhibitor",
       "enabled": true,
       "w": 2,
-      "h": 1
+      "h": 1,
+      "col": 6,
+      "row": 3,
+      "page": 0
     },
     {
       "id": "battery",
       "enabled": true,
-      "w": 4,
-      "h": 1
-    },
-    {
-      "id": "diskUsage",
-      "enabled": true,
-      "w": 4,
-      "h": 1,
-      "mountPath": "/"
-    },
-    {
-      "id": "runningApps",
-      "enabled": true,
       "w": 7,
       "h": 1,
-      "small": true
+      "col": 0,
+      "row": 4,
+      "page": 0
     },
     {
       "id": "edit",
       "enabled": true,
       "w": 1,
       "h": 1,
+      "col": 7,
+      "row": 4,
+      "page": 0,
+      "small": true
+    },
+    {
+      "id": "audioOutput",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 0,
+      "row": 0,
+      "page": 1
+    },
+    {
+      "id": "audioInput",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 4,
+      "row": 0,
+      "page": 1
+    },
+    {
+      "id": "darkMode",
+      "enabled": true,
+      "w": 2,
+      "h": 1,
+      "col": 0,
+      "row": 1,
+      "page": 1
+    },
+    {
+      "id": "nightMode",
+      "enabled": true,
+      "w": 2,
+      "h": 1,
+      "col": 2,
+      "row": 1,
+      "page": 1
+    },
+    {
+      "id": "airplaneMode",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 4,
+      "row": 1,
+      "page": 1
+    },
+    {
+      "id": "diskUsage",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 0,
+      "row": 2,
+      "page": 1,
+      "mountPath": "/"
+    },
+    {
+      "id": "runningApps",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 4,
+      "row": 2,
+      "page": 1,
       "small": true
     }
   ],
   "fontFamily": "JetBrainsMono NF",
-  "mouseAccelSpeed": 0.2
+  "mouseAccelSpeed": 0.2,
+  "controlCenterColumns": 8,
+  "controlCenterRows": 0,
+  "controlCenterEditLayout": "docked"
 }

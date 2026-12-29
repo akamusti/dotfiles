@@ -1,4 +1,4 @@
-> **Bu proje Tangled'a taşındı:** [akamusti.tngl.sh/dotfiles](https://tangled.org/akamusti.tngl.sh/dotfiles). Güncel sürüm ve geliştirme için bu adresi kullanın.
+> **Ana depo:** [akamusti/dotfiles (GitHub)](https://github.com/akamusti/dotfiles). [Tangled](https://tangled.org/akamusti.tngl.sh/dotfiles) yedek olarak tutulur.
 
 # Musti'nin Hyprland dotfiles
 
@@ -11,7 +11,7 @@ Tüm yollar `~` ile yazıldı, kullanıcı adından bağımsız.
 ## Kurulum
 
 ```bash
-git clone https://tangled.org/akamusti.tngl.sh/dotfiles ~/dotfiles
+git clone https://github.com/akamusti/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh            # paketler + configler + yedek + starship + dnf drop-in
 ./install.sh --dry-run  # sadece ne yapacağını göster
@@ -252,12 +252,24 @@ uygulama penceresi açan tıklama yok.
 | Saat | Takvim popup'ı |
 | Müzik | Medya popup'ı (oynat/duraklat, parça) |
 | Pil | Pil/güç popup'ı (yüzde, güç profili) |
-| CPU / Bellek | Sistem izleme popup'ı |
+| Sistem monitörü (sysmon) | Tek widget'ta CPU ve RAM kullanım halkaları; tıklayınca işlem listesi |
 | Pano düğmesi | Pano geçmişi popup'ı |
 | Güncelleme düğmesi (systemUpdate) | Sistem güncellemelerini sayar; popup'tan güncelleme kontrolü ve "Tümünü Güncelle" işlemi |
 | Güç düğmesi (powerMenuButton) | Güç menüsü popup'ı |
 | Başlatıcı düğmesi | DMS başlatıcı (klavye: SUPER+D / Space ile Rofi) |
 | Workspace'ler / odak penceresi | Sol tarafta, tıklanabilir |
+
+DMS 2.2 kontrol merkezi iki sayfadır. İlk sayfada parlaklık, ses,
+Wi-Fi, Bluetooth, ekran görüntüsü, rahatsız etmeyin, uyanık tutma ve pil;
+ikinci sayfada ses çıkışı/girişi, koyu/gece modu, uçak modu, disk ve
+çalışan uygulamalar bulunur. Alttaki noktalardan veya Ctrl+PgUp/PgDn ile
+sayfa değiştirilir. Düzenleme paneli ızgaranın yanında açılır.
+Barın sistem monitörü yalnızca CPU ve RAM gösterir; ağ metriği eklenmez.
+
+Bu kurulumda DMS'yi yeniden başlatmak için
+`systemctl --user restart dms-shell.service` kullanılır. `dms restart`,
+ayrık başlattığı yeni süreç geçici servisin kapanmasıyla sonlanabildiği
+için barı geri getirmeyebilir.
 
 Renk teması: `custom` tema, [DankMaterialShell/themes/mocha.json](DankMaterialShell/themes/mocha.json)
 (Catppuccin Mocha'nın Material rollerine eşlenmiş hali: primary `#cba6f7`,
