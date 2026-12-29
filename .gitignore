@@ -2,3 +2,5 @@
 *.bak
 *.bak2
 *~
+theme-sync/backups/
+__pycache__/

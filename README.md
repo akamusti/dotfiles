@@ -361,23 +361,50 @@ edilmezler.
 
 ## Tema
 
-Rofi ayrı olarak çizime uyumlu orman yeşili, krem ve bal tonlarındaki
-**Golden Hour** temasını kullanır; [Rofi ayarları](rofi/README.md).
+**Tek renk kaynağı:** [theme-sync/palettes/mocha.toml](theme-sync/palettes/mocha.toml).
+DMS, Hokum, Rofi, foot, kitty ve Hyprland pencere kenarlıkları bu paletten
+üretilir. Rofi'nin Golden Hour yerleşimi ve kişisel görseli korunur;
+renkleri Mocha ile eşleşir. GTK/Qt, hyprlock ve starship bu komutun kapsamı dışındadır.
 
-Masaüstünün geri kalanı **Catppuccin Mocha**: `foot.ini`, `kitty/theme.conf`,
-DMS (quickshell, cornerRadius 12), hokum (Mocha teması), hyprlock, hypridle (renk yok), starship,
-hyprland sınırları (aktif: mor→mavi degrade, pasif: `#313244`).
+```bash
+# Kurulumdan sonra (~/.local/bin PATH içinde olmalı):
+theme-apply mocha --dry-run   # değişecek dosyaları göster
+theme-apply mocha --reload    # uygula; Hyprland'i de yenile
+# Komut PATH'te yoksa: ~/.config/theme-sync/theme-apply mocha --reload
+```
 
-| Rol | Hex |
-|---|---|
-| Arka plan | `#1e1e2e` |
-| Ön plan | `#cdd6f4` |
-| Mor (aksan) | `#cba6f7` |
-| Mavi | `#89b4fa` |
-| Yeşil | `#a6e3a1` |
-| Sarı | `#f9e2af` |
-| Kırmızı | `#f38ba8` |
-| Yüzey (kartlar) | `#313244` |
+Paleti `~/.config/theme-sync/palettes/mocha.toml` içinde düzenle, ardından
+komutu çalıştır. Yeni bir palet için bu dosyayı örneğin `rose.toml` adıyla
+kopyalayıp 17 rengini değiştir; `theme-apply rose --reload` ile uygula.
+Renkler `#RRGGBB` biçiminde olmalıdır. Çıktı dosyalarının `mocha` adları
+uyumluluk için sabit kalır; içlerindeki renkler seçilen palete göre değişir.
+Üretilen renk dosyalarında elle yaptığın değişiklikler sonraki uygulamada
+yenilenir. Yerleşim şablonları `theme-sync/templates/` altındadır.
+
+Komut foot ve Hyprland'de yalnızca renk alanlarını, DMS ayarlarında yalnızca
+özel tema seçimini, Hokum ayarlarında yalnızca tema seçimini günceller.
+Font, saydamlık, kısayol ve panel düzeni korunur. Tüm girdiler yazmadan önce
+okunur ve doğrulanır. Beklenen renk alanları yoksa işlem hata vererek durur.
+Değişen mevcut dosyalar `~/.config/theme-sync/backups/<tarih>/` altında
+yedeklenir; geri almak için ilgili yedek dosyaları aynı göreli yollarla
+`~/.config/` altına kopyala. Her dosya atomik değiştirilir; tüm dosyalar
+tek bir işlem değildir, yazma hatasında yedekten geri dönülebilir.
+
+Rofi yeni açılışta, Hyprland `--reload` ile uygular. Açık foot/kitty
+pencerelerini yeniden açmak gerekebilir. DMS ve Hokum canlı dosya yenilemesini
+kontrol et; gerekirse `systemctl --user restart dms-shell.service hokum.service`
+çalıştır. Komut bu servisleri otomatik yeniden başlatmaz.
+
+Depodaki çıktıları güncellemek için:
+
+```bash
+./theme-sync/theme-apply mocha --repo
+python3 -m unittest discover -s theme-sync/tests
+```
+
+`--repo` oturuma dokunmaz ve depo içinde yedek oluşturmaz. Normal uygulama
+`XDG_CONFIG_HOME` değerini kullanır; `--target /gecici/config` ile başka bir
+config ağacında denenebilir. Python 3.11+ dışında ek bağımlılık gerekmez.
 
 Blur HyprMod'un ürettiği `hyprland-gui.conf`'ta bir ara kapalıydı;
 artık açık (size 8, 2 pass) ve gaps ana config'le aynı (6/14).

@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Render the shared palette; preserve non-color settings in existing configs."""
+import argparse
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+from string import Template
+import subprocess
+import sys
+import tempfile
+import tomllib
+
+PACKAGE = Path(__file__).resolve().parent
+REQUIRED = set("background panel crust surface outline bright_black faint muted text secondary accent blue teal red yellow green cursor".split())
+
+
+def replace_one(text, pattern, value):
+    result, count = re.subn(pattern, lambda m: m[1] + value + m[2], text)
+    if count != 1:
+        raise ValueError(f"Renk alani bulunamadi veya tekrarlaniyor: {pattern}")
+    return result
+
+
+def render(target, colors):
+    outputs = {}
+    for template, destination in (
+        ("dms.json", "DankMaterialShell/themes/mocha.json"),
+        ("hokum.kdl", "hokum/themes/mocha.kdl"),
+        ("rofi.rasi", "rofi/themes/colors.rasi"),
+        ("kitty.conf", "kitty/theme.conf"),
+    ):
+        outputs[destination] = Template((PACKAGE / "templates" / template).read_text()).substitute(colors)
+    json.loads(outputs["DankMaterialShell/themes/mocha.json"])
+
+    path = "rofi/themes/golden-hour.rasi"
+    text = (target / path).read_text()
+    outputs[path] = replace_one(
+        text, r"(background-image:\s*linear-gradient\(to bottom,\s*)#[0-9a-fA-F]{6},\s*#[0-9a-fA-F]{6}(\);)",
+        f"{colors['surface']}, {colors['panel']}")
+
+    path = "foot/foot.ini"
+    text = (target / path).read_text()
+    match = re.search(r"(?ms)^\[colors-dark\]\n(.*?)(?=^\[|\Z)", text)
+    if not match:
+        raise ValueError("foot: [colors-dark] bolumu bulunamadi")
+    section = match[1]
+    values = {
+        "background": colors["background"], "foreground": colors["text"],
+        "selection-foreground": colors["text"], "selection-background": colors["outline"],
+        "urls": colors["blue"], "cursor": colors["cursor"] + " " + colors["background"],
+    }
+    for prefix, keys in (("regular", "outline red green yellow blue accent teal secondary"),
+                         ("bright", "bright_black red green yellow blue accent teal text")):
+        values.update({f"{prefix}{i}": colors[key] for i, key in enumerate(keys.split())})
+    for key, value in values.items():
+        section = replace_one(section, rf"(?m)^({re.escape(key)}\s*=\s*)[^\n]+()$", value.replace("#", ""))
+    outputs[path] = text[:match.start(1)] + section + text[match.end(1):]
+
+    c = {key: value[1:] for key, value in colors.items()}
+    path = "hypr/hyprland.conf"
+    text = (target / path).read_text()
+    text = replace_one(text, r"(?m)^(\s*col\.active_border\s*=\s*)[^\n]+()$", f"rgb({c['accent']}) rgb({c['blue']}) 45deg")
+    text = replace_one(text, r"(?m)^(\s*col\.inactive_border\s*=\s*)[^\n]+()$", f"rgb({c['surface']})")
+    text = replace_one(text, r"(background_color\s*=\s*)rgb\([0-9a-fA-F]{6}\)([;\s])", f"rgb({c['background']})")
+    outputs[path] = text
+    path = "hypr/hyprland.lua"
+    text = (target / path).read_text()
+    text = replace_one(text, r'(colors\s*=\s*\{)"rgba\([0-9a-fA-F]{8}\)",\s*"rgba\([0-9a-fA-F]{8}\)"(\})', f'"rgba({c["accent"]}ff)", "rgba({c["blue"]}ff)"')
+    text = replace_one(text, r'(inactive_border\s*=\s*")rgb\([0-9a-fA-F]{6}\)(")', f'rgb({c["surface"]})')
+    text = replace_one(text, r'(background_color\s*=\s*")rgb\([0-9a-fA-F]{6}\)(")', f'rgb({c["background"]})')
+    outputs[path] = text
+
+    path = "DankMaterialShell/settings.json"
+    settings = json.loads((target / path).read_text())
+    settings.update(currentThemeName="custom", currentThemeCategory="custom",
+                    customThemeFile=str(target / "DankMaterialShell/themes/mocha.json"))
+    outputs[path] = json.dumps(settings, ensure_ascii=False, indent=2) + "\n"
+    path = "hokum/config.kdl"
+    text = (target / path).read_text()
+    outputs[path] = replace_one(text, r'(?m)^(theme\s+")[^"\n]+(")', "mocha")
+    return outputs
+
+
+def atomic_write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    mode = path.stat().st_mode & 0o777 if path.exists() else 0o644
+    fd, name = tempfile.mkstemp(dir=path.parent, prefix=".theme-")
+    try:
+        with os.fdopen(fd, "w") as stream:
+            stream.write(text)
+        os.chmod(name, mode)
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("palette", nargs="?", default="mocha")
+    parser.add_argument("--target", type=Path, default=Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")))
+    parser.add_argument("--repo", action="store_true", help="Depodaki dosyalari uret; oturuma dokunma")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--reload", action="store_true", help="Uygulamadan sonra Hyprland configini yenile")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", args.palette):
+        parser.error("Gecersiz palet adi")
+    if args.repo and args.reload:
+        parser.error("--repo ile --reload birlikte kullanilamaz")
+    target = (PACKAGE.parent if args.repo else args.target).resolve()
+    live = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")).resolve()
+    if args.reload and target != live:
+        parser.error("--reload yalnizca etkin XDG_CONFIG_HOME icin kullanilabilir")
+    colors = tomllib.loads((PACKAGE / "palettes" / f"{args.palette}.toml").read_text())["colors"]
+    if set(colors) != REQUIRED or any(not isinstance(v, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", v) for v in colors.values()):
+        raise ValueError("Palet, gerekli 17 renk alanini #RRGGBB biciminde icermeli")
+    outputs = render(target, colors)  # Validate every input before writing anything.
+    if args.repo:
+        settings_path = "DankMaterialShell/settings.json"
+        settings = json.loads(outputs[settings_path])
+        settings["customThemeFile"] = "~/.config/DankMaterialShell/themes/mocha.json"
+        outputs[settings_path] = json.dumps(settings, ensure_ascii=False, indent=2) + "\n"
+    changed = {name: text for name, text in outputs.items()
+               if not (target / name).exists() or (target / name).read_text() != text}
+    for name in changed:
+        print(f"{'[dry-run] ' if args.dry_run else ''}{target / name}")
+    if args.dry_run:
+        return
+    if changed and not args.repo:
+        backup = target / "theme-sync/backups" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        for name in changed:
+            source = target / name
+            if source.exists():
+                (backup / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, backup / name)
+        print(f"Yedek: {backup}")
+    for name, text in changed.items():
+        atomic_write(target / name, text)
+    print(f"Palet: {args.palette}; {len(changed)} dosya guncellendi.")
+    if args.reload and os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+        subprocess.run(["hyprctl", "reload"], check=True, timeout=10)
+    if not args.repo:
+        print("Rofi yeni acilista uygular. Terminalleri yeniden ac; DMS/Hokum canli yenilemesini kontrol et.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print(f"theme-apply: {error}", file=sys.stderr)
+        sys.exit(1)

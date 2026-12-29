@@ -15,7 +15,7 @@ for a in "$@"; do
 done
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-DIRS=(hypr DankMaterialShell rofi hokum starship foot kitty btop xdg-desktop-portal gtk-3.0 gtk-4.0)
+DIRS=(hypr DankMaterialShell rofi hokum starship foot kitty btop xdg-desktop-portal gtk-3.0 gtk-4.0 theme-sync)
 STAMP="$(date +%F-%H%M%S)"
 BACKUP="$HOME/.config-backup/$STAMP"
 
@@ -85,6 +85,11 @@ for d in "${DIRS[@]}"; do
   fi
   if [ "$DRY" = 0 ]; then cp -r "$REPO/$d/." "$HOME/.config/$d/"; else echo "[dry-run] cp -r $REPO/$d/. ~/.config/$d/"; fi
 done
+
+# Ortak palet komutu; Python 3.11+ (Fedora) disinda bagimliligi yok.
+run mkdir -p "$HOME/.local/bin"
+run chmod +x "$HOME/.config/theme-sync/theme-apply"
+run ln -sfn "$HOME/.config/theme-sync/theme-apply" "$HOME/.local/bin/theme-apply"
 
 # Dolphin'in dosya yoneticisi MIME varsayilani olsun.
 run xdg-mime default org.kde.dolphin.desktop inode/directory application/x-directory

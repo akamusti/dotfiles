@@ -1,0 +1,14 @@
+/* Catppuccin Mocha, with mauve selection. */
+* {
+    background: ${background};
+    panel: ${panel};
+    surface: ${surface};
+    outline: ${outline};
+    foreground: ${text};
+    secondary: ${secondary};
+    muted: ${muted};
+    accent: ${accent};
+    on-accent: ${crust};
+    gold: ${yellow};
+    urgent: ${red};
+}
