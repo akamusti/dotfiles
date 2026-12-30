@@ -497,3 +497,7 @@ install.sh       Tek komutla kurulum (yedekli, --dry-run destekli)
 - Idle: 5 dk kilit → 5,5 dk ekran kapat → 15 dk suspend; uyanışta DPMS açılır.
 - Starship: dizin, git dalı/durumu, uzun komut süresi, arka plan
   işleri ve karakter; kullanıcı adı yalnızca root/SSH'da görünür.
+
+## Nuclear
+
+Müzik uygulaması için aynı Catppuccin Mocha paleti: [kurulum ve tema](nuclear/README.md).
