@@ -148,6 +148,7 @@ hl.bind(var_mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("sh ~/.config/hypr/reload
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("bash ~/.config/hypr/hex-shortcuts.sh")
     -- hokum systemd user servisinden gelir, exec-once'a koyma (cift instance failed yapar)
     -- DMS: gecici systemd unit, cokerse Restart=on-failure kaldirir (paketli dms.service BusName yuzunden hokum'la cakisir)
     hl.exec_cmd("systemd-run --user --unit=dms-shell --collect -p Restart=on-failure -p RestartSec=2 -p Type=simple /usr/bin/dms run")

@@ -159,6 +159,14 @@ SUPER = Win tuşu. Etkin Hyprland kısayolları Rofi içinde **SUPER + K** ile a
 | `SUPER + CTRL + tuş` | Paneller | `SUPER + CTRL + A` ses, `+ N` Wi-Fi |
 | `SUPER + CTRL + ALT + tuş` | Hızlı işlemler | `SUPER + CTRL + ALT + C` renk seçici |
 
+Hex'in çift kısayol kayıtlarını önlemek için `hypr/hex-shortcuts.sh` girişte
+Labs › Compositor shortcuts (`labs.compositor_shortcuts`) seçeneğini açar.
+Hex 3.8.1 ve Hyprland 0.57+ üzerinde doğrulandı: kayıtlı tuşlar doğrudan
+compositor üzerinden bağlanır; eski/yeni portal adları çift görünmez.
+Bu deneysel seçenek tuş atamalarını değiştirmez; mevcut `ALT + Space`
+komutu da aynı kalır. Protokolü sunmayan masaüstlerinde Hex portal yöntemine
+geri döner. Ayrıntılar: [Hex Linux kısayol belgeleri](https://github.com/anomalyco/hex/blob/v3.8.1/docs/linux.md).
+
 ### Sistem ve pencereler (SUPER)
 
 | Tuş | İş |
