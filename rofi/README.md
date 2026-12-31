@@ -72,8 +72,9 @@ Başlatıcı başlık ve alt yazı olmadan, 700×360 piksel olarak ortalanır. B
 ## Bağımlılıklar
 
 `rofi` (2.0+), Xwayland, `python3`, `cliphist`, `wl-clipboard`, `foot`, `hyprlock`,
-`libnotify`, JetBrains Mono. Kısayol listesini okumak için mevcut DMS
-kurulumu kullanılır; menünün kendisini Rofi çizer.
+`libnotify`, JetBrains Mono. Kısayol listesi `hyprctl -j binds` ile etkin
+Hyprland oturumundan okunur; menünün kendisini Rofi çizer. Türkçe açıklamalar
+ve Lua döngüleriyle oluşturulan masaüstü kısayolları da listelenir.
 
 Arama; uygulama adı, genel adı ve anahtar kelimeleri eşleştirir. Başlatma
 komutlarındaki ortak sarmalayıcılar (`env DESKTOPINTEGRATION=1` gibi)

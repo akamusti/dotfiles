@@ -148,7 +148,9 @@ mv ~/.config/hypr ~/.config/DankMaterialShell ~/.config/rofi ~/.config/foot ~/.c
 ## Kısayollar
 
 SUPER = Win tuşu. Etkin Hyprland kısayolları Rofi içinde **SUPER + K** ile açılır
-([hypr/keybinds.sh](hypr/keybinds.sh)).
+([hypr/keybinds.sh](hypr/keybinds.sh)). Tuş tanımlarındaki Türkçe açıklamalar listede gösterilir;
+tuş adı veya işlem açıklamasıyla arama yapılabilir. Lua ve `.conf`
+yapılandırmalarında aynı açıklamalar korunur.
 
 ### Düzlem mantığı
 
