@@ -106,6 +106,8 @@ sudo systemctl enable --now bluetooth
 - `hyprland-portals.conf` sadece Hyprland oturumunda okunur; Plasma
   oturumunun portal ayarı etkilenmez. XDPH kurulu değilse ekran paylaşımı
   çalışmaz (dosya seçici için `xdg-desktop-portal-gtk` gerekir).
+  Dosya seçicide GTK kullanılır; KDE seçiciyle Ardia'da seçilen dosyalar
+  sitelere eklenmiyordu, GTK'ye geçilerek yüklemenin çalıştığı doğrulandı.
 - `hyprland.lua` varsa Hyprland 0.55+ `.conf`'u **okumaz**. İki dosya da
   repoda senkron tutulur; birini değiştirirken diğerini de değiştir.
 
